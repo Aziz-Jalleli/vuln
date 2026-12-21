@@ -1,0 +1,141 @@
+{
+  "model_version": "xgb-npm-2026-11-27-scan-github_basic-v2",
+  "trained_at": "2026-12-05T14:30:53+00:00",
+  "trained_on": "npm github_basic scan profile (29542 labeled rows)",
+  "profile": "github_basic",
+  "labels": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "features": [
+    "days_since_last_release",
+    "days_since_last_stable_release",
+    "releases_6m",
+    "releases_12m",
+    "releases_prev_12m",
+    "releases_trend",
+    "releases_total",
+    "age_days",
+    "mean_gap_days",
+    "median_gap_days",
+    "gap_cv",
+    "major_versions",
+    "prerelease_share_12m",
+    "commits_12m",
+    "days_since_last_commit",
+    "issues_opened_12m",
+    "issues_closed_12m",
+    "prs_merged_12m",
+    "commits_recent_6m",
+    "commits_prior_6m",
+    "issues_opened_recent_6m",
+    "issues_opened_prior_6m",
+    "issues_closed_recent_6m",
+    "issues_closed_prior_6m",
+    "prs_merged_recent_6m",
+    "prs_merged_prior_6m"
+  ],
+  "dataset": {
+    "collected_at": "2026-11-27",
+    "t_early": "2023-11-28",
+    "early_label_window_end": "2024-11-27",
+    "t_train": "2024-11-27",
+    "train_label_window_end": "2025-11-27",
+    "t_test": "2025-11-27",
+    "test_label_window_end": "2026-11-27",
+    "n_train": 29542,
+    "n_test": 15703,
+    "n_train_early": 14406,
+    "n_train_recent": 15136,
+    "label_distribution_train": {
+      "low": 14231,
+      "high": 8280,
+      "medium": 7031
+    },
+    "label_distribution_train_early": {
+      "low": 7145,
+      "high": 3843,
+      "medium": 3418
+    },
+    "label_distribution_train_recent": {
+      "low": 7086,
+      "high": 4437,
+      "medium": 3613
+    },
+    "label_distribution_test": {
+      "low": 7491,
+      "high": 4425,
+      "medium": 3787
+    },
+    "github_signal_packages": 16270,
+    "github_feature_rows_train": 29542,
+    "github_feature_rows_test": 15703,
+    "github_label_rows_train": 29542,
+    "github_label_rows_test": 15703,
+    "github_issue_feature_rows_train": 29542,
+    "github_issue_feature_rows_test": 15703,
+    "github_merged_pr_feature_rows_train": 29542,
+    "github_merged_pr_feature_rows_test": 15703,
+    "github_release_pr_link_feature_rows_train": 29542,
+    "github_release_pr_link_feature_rows_test": 15703,
+    "dated_status_snapshots": 72640,
+    "label_policy": "Labels describe observed package maintenance in the next 12 months: low=sustained published maintenance (2+ releases, or 1 release plus 12+ commits or 3+ issue closures); medium=repository activity without a release, or 1 release without sustained repository activity; high=no releases, commits, or issue closures, or a dated deprecation/archive transition. Current status is never backfilled. Rows without complete future GitHub commit and issue observations are excluded.",
+    "excluded_unobserved_outcomes_train": 2587,
+    "excluded_unobserved_outcomes_train_early": 1150,
+    "excluded_unobserved_outcomes_train_recent": 1437,
+    "excluded_unobserved_outcomes_test": 1474,
+    "data_quality_overall": "review"
+  },
+  "test_macro_f1": 0.7445174294186877,
+  "metrics": {
+    "macro_f1": 0.7445174294186877,
+    "accuracy": 0.7652677832261351,
+    "per_class": {
+      "low": {
+        "precision": 0.9397708674304419,
+        "recall": 0.7665198237885462,
+        "f1": 0.8443496801705757,
+        "support": 7491
+      },
+      "medium": {
+        "precision": 0.5637615768226074,
+        "recall": 0.6268814364932664,
+        "f1": 0.5936484121030258,
+        "support": 3787
+      },
+      "high": {
+        "precision": 0.7248234856930509,
+        "recall": 0.8815819209039548,
+        "f1": 0.7955541959824615,
+        "support": 4425
+      }
+    },
+    "confusion_matrix": [
+      [
+        5742,
+        1341,
+        408
+      ],
+      [
+        340,
+        2374,
+        1073
+      ],
+      [
+        28,
+        496,
+        3901
+      ]
+    ]
+  },
+  "best_params": {
+    "subsample": 0.7,
+    "reg_lambda": 10.0,
+    "n_estimators": 300,
+    "min_child_weight": 3,
+    "max_depth": 6,
+    "learning_rate": 0.03,
+    "colsample_bytree": 1.0
+  }
+}

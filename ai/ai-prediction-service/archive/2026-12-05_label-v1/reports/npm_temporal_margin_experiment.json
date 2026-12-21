@@ -1,0 +1,32 @@
+{
+  "method": "Tune XGBoost parameters using early-to-recent forward validation; tune one medium log-probability margin on the recent validation period; refit all training periods and measure the latest holdout.",
+  "validation_period": {
+    "from": "2024-11-27",
+    "through": "2025-11-27"
+  },
+  "latest_holdout_period": {
+    "from": "2025-11-27",
+    "through": "2026-11-27"
+  },
+  "feature_count": 27,
+  "validation_search_macro_f1": 0.7578644125411942,
+  "selected_params": {
+    "subsample": 0.8,
+    "reg_lambda": 20.0,
+    "n_estimators": 200,
+    "min_child_weight": 3,
+    "max_depth": 3,
+    "learning_rate": 0.03,
+    "colsample_bytree": 0.95
+  },
+  "medium_log_probability_bias": 0.19,
+  "validation_macro_f1": {
+    "uncalibrated": 0.7562580695680872,
+    "adjusted": 0.7588599181267744
+  },
+  "latest_holdout": {
+    "uncalibrated": 0.7346428499243669,
+    "adjusted": 0.7341530709447478
+  },
+  "decision": "Do not apply this medium threshold; its validation lift did not transfer to the latest holdout."
+}

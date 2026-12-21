@@ -1,0 +1,135 @@
+{
+  "ecosystem": "maven",
+  "model_version": "xgb-maven-2026-11-27-v2-release-continuation-release_stop_release_only",
+  "trained_at": "2026-12-15T12:05:28+00:00",
+  "label_policy_version": "v2-release-continuation",
+  "target": "release_stop",
+  "labels": [
+    "continue",
+    "stop"
+  ],
+  "profile": "release_only",
+  "features": [
+    "days_since_last_release",
+    "days_since_last_stable_release",
+    "releases_6m",
+    "releases_12m",
+    "releases_prev_12m",
+    "releases_trend",
+    "releases_total",
+    "age_days",
+    "mean_gap_days",
+    "median_gap_days",
+    "gap_cv",
+    "major_versions",
+    "prerelease_share_12m"
+  ],
+  "feature_labels": {
+    "days_since_last_release": "jours depuis la derni\u00e8re version",
+    "days_since_last_stable_release": "jours depuis la derni\u00e8re version stable",
+    "releases_6m": "versions publi\u00e9es sur 6 mois",
+    "releases_12m": "versions publi\u00e9es sur 12 mois",
+    "releases_prev_12m": "versions publi\u00e9es entre 12 et 24 mois",
+    "releases_trend": "\u00e9volution du rythme de publication (12 mois vs 12 mois pr\u00e9c\u00e9dents)",
+    "releases_total": "nombre total de versions",
+    "age_days": "\u00e2ge du paquet (jours)",
+    "mean_gap_days": "d\u00e9lai moyen entre deux versions (jours)",
+    "median_gap_days": "d\u00e9lai m\u00e9dian entre deux versions (jours)",
+    "gap_cv": "irr\u00e9gularit\u00e9 des publications",
+    "major_versions": "nombre de versions majeures",
+    "prerelease_share_12m": "part de pr\u00e9-versions sur 12 mois"
+  },
+  "decision_threshold": 0.47,
+  "calibration": {
+    "method": "raw"
+  },
+  "confidence": {
+    "method": "split conformal, Mondrian by activity at as_of; score = 1 - probability of the true class",
+    "alpha": 0.1,
+    "target_coverage": 0.9,
+    "qhat": {
+      "active": 0.6150444149971008,
+      "inactive": 0.4422929883003235
+    },
+    "pooled_qhat": 0.5830127596855164,
+    "n_calibration": {
+      "active": 2356,
+      "inactive": 1667
+    },
+    "calibrated_on": "validation period, early-fit model",
+    "holdout_check": {
+      "target_coverage": 0.9,
+      "all": {
+        "rows": 4077,
+        "coverage": 0.8749080206033848,
+        "share_confident": 0.9426048565121413,
+        "accuracy_when_confident": 0.87848035389019,
+        "share_both_outcomes_possible": 0.046848172675987246,
+        "share_empty_set": 0.010546970811871474
+      },
+      "active_at_T": {
+        "rows": 2264,
+        "coverage": 0.8723498233215548,
+        "share_confident": 0.9156360424028268,
+        "accuracy_when_confident": 0.8605885190545104,
+        "share_both_outcomes_possible": 0.08436395759717315,
+        "share_empty_set": 0.0
+      },
+      "inactive_at_T": {
+        "rows": 1813,
+        "coverage": 0.8781025923883067,
+        "share_confident": 0.9762824048538334,
+        "accuracy_when_confident": 0.8994350282485876,
+        "share_both_outcomes_possible": 0.0,
+        "share_empty_set": 0.023717595146166576
+      },
+      "true_stop": {
+        "rows": 2000,
+        "coverage": 0.8555,
+        "share_confident": 0.9515,
+        "accuracy_when_confident": 0.8575932737782449,
+        "share_both_outcomes_possible": 0.0395,
+        "share_empty_set": 0.009
+      },
+      "true_continue": {
+        "rows": 2077,
+        "coverage": 0.8935965334617236,
+        "share_confident": 0.9340394800192585,
+        "accuracy_when_confident": 0.8989690721649485,
+        "share_both_outcomes_possible": 0.053923928743379874,
+        "share_empty_set": 0.01203659123736158
+      },
+      "note": "thresholds fitted on the early-fit model's validation predictions and applied to the refit model; coverage is NOT guaranteed under shift"
+    }
+  },
+  "best_params": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "min_child_weight": 5,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "reg_lambda": 5.0
+  },
+  "trained_on_periods": [
+    "early",
+    "train(validation)"
+  ],
+  "validation_macro_f1": 0.8845563014011064,
+  "diagnostic_holdout_macro_f1": 0.8581162022033748,
+  "evaluation_status": "diagnostic_holdout_not_pristine; confirm on a new future outcome window",
+  "versions": {
+    "xgboost": "3.4.1",
+    "scikit-learn": "1.9.1"
+  },
+  "dataset": {
+    "collected_at": "2026-11-27",
+    "input_sha256": {
+      "github_activity_maven.jsonl.gz": "a6e2fd3d1eed1d1b74c2250702af2c58a0ab84c1d9e70186f02acbb5358740b2",
+      "github_issues_maven.jsonl.gz": "1dfb161b4f878c8b320dfe0f94e312d1fc38fd804a58380d32efda7018b7aaf0",
+      "maintenance_status_snapshots_maven.jsonl": "4483df2f501dc3ccd7099d2ffb942bd77bbfb25f312c447ca3ceae79cfe020fb",
+      "maven_collection_meta.json": "54fa414fc084eeb26beaf8a24d51e79778a27669c9a4f6ef00e4393bbb2d73e4",
+      "maven_release_history.jsonl.gz": "b1f2b996e6d98ba443893ad671d7070230ab5e08b532a3d046b1140713b67ac7"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "vulnexus-vulnerable-dependencies-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Test fixture only; intentionally old dependency versions for scanner validation.",
+  "dependencies": {
+    "axios": "0.21.1",
+    "express": "4.17.1",
+    "lodash": "4.17.20"
+  }
+}

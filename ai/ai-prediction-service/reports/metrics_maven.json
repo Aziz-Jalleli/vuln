@@ -1,0 +1,225 @@
+{
+  "ecosystem": "Maven",
+  "train": {
+    "macro_f1": 0.27078941204029044,
+    "accuracy": 0.6840236686390533,
+    "per_class": {
+      "low": {
+        "precision": 0.6840236686390533,
+        "recall": 1.0,
+        "f1": 0.8123682361208714,
+        "support": 578
+      },
+      "medium": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 198
+      },
+      "high": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 69
+      }
+    },
+    "confusion_matrix": [
+      [
+        578,
+        0,
+        0
+      ],
+      [
+        198,
+        0,
+        0
+      ],
+      [
+        69,
+        0,
+        0
+      ]
+    ]
+  },
+  "temporal_test": {
+    "majority": {
+      "macro_f1": 0.025525525525525523,
+      "accuracy": 0.03981264637002342,
+      "per_class": {
+        "low": {
+          "precision": 0.03981264637002342,
+          "recall": 1.0,
+          "f1": 0.07657657657657657,
+          "support": 17
+        },
+        "medium": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 354
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 56
+        }
+      },
+      "confusion_matrix": [
+        [
+          17,
+          0,
+          0
+        ],
+        [
+          354,
+          0,
+          0
+        ],
+        [
+          56,
+          0,
+          0
+        ]
+      ]
+    },
+    "release_rule": {
+      "macro_f1": 0.32764732343679714,
+      "accuracy": 0.2693208430913349,
+      "per_class": {
+        "low": {
+          "precision": 0.05204460966542751,
+          "recall": 0.8235294117647058,
+          "f1": 0.0979020979020979,
+          "support": 17
+        },
+        "medium": {
+          "precision": 0.84375,
+          "recall": 0.15254237288135594,
+          "f1": 0.2583732057416268,
+          "support": 354
+        },
+        "high": {
+          "precision": 0.5,
+          "recall": 0.8392857142857143,
+          "f1": 0.6266666666666667,
+          "support": 56
+        }
+      },
+      "confusion_matrix": [
+        [
+          14,
+          3,
+          0
+        ],
+        [
+          253,
+          54,
+          47
+        ],
+        [
+          2,
+          7,
+          47
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "macro_f1": 0.48710544558803165,
+      "accuracy": 0.477751756440281,
+      "per_class": {
+        "low": {
+          "precision": 0.05392156862745098,
+          "recall": 0.6470588235294118,
+          "f1": 0.09954751131221719,
+          "support": 17
+        },
+        "medium": {
+          "precision": 0.901840490797546,
+          "recall": 0.4152542372881356,
+          "f1": 0.5686653771760155,
+          "support": 354
+        },
+        "high": {
+          "precision": 0.7666666666666667,
+          "recall": 0.8214285714285714,
+          "f1": 0.7931034482758621,
+          "support": 56
+        }
+      },
+      "confusion_matrix": [
+        [
+          11,
+          6,
+          0
+        ],
+        [
+          193,
+          147,
+          14
+        ],
+        [
+          0,
+          10,
+          46
+        ]
+      ]
+    },
+    "xgboost": {
+      "macro_f1": 0.4777100641178311,
+      "accuracy": 0.45901639344262296,
+      "per_class": {
+        "low": {
+          "precision": 0.056074766355140186,
+          "recall": 0.7058823529411765,
+          "f1": 0.1038961038961039,
+          "support": 17
+        },
+        "medium": {
+          "precision": 0.8819875776397516,
+          "recall": 0.4011299435028249,
+          "f1": 0.5514563106796116,
+          "support": 354
+        },
+        "high": {
+          "precision": 0.8076923076923077,
+          "recall": 0.75,
+          "f1": 0.7777777777777778,
+          "support": 56
+        }
+      },
+      "confusion_matrix": [
+        [
+          12,
+          5,
+          0
+        ],
+        [
+          202,
+          142,
+          10
+        ],
+        [
+          0,
+          14,
+          42
+        ]
+      ]
+    }
+  },
+  "temporal_validation_macro_f1": 0.8024433193924719,
+  "best_params": {
+    "subsample": 1.0,
+    "reg_lambda": 5.0,
+    "n_estimators": 200,
+    "min_child_weight": 5,
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "colsample_bytree": 1.0
+  },
+  "test_rows": 427,
+  "test_artifacts": 427,
+  "test_repositories": 266,
+  "repositories_shared_with_train": 265,
+  "elapsed_seconds": 3.5
+}

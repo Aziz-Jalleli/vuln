@@ -1,0 +1,198 @@
+{
+  "scan_profiles": {
+    "npm": {
+      "ecosystem": "npm",
+      "model_version": "xgb-npm-2026-11-27-scan-release_only-v2",
+      "train_rows": 29542,
+      "test_rows": 15703,
+      "features": [
+        "days_since_last_release",
+        "days_since_last_stable_release",
+        "releases_6m",
+        "releases_12m",
+        "releases_prev_12m",
+        "releases_trend",
+        "releases_total",
+        "age_days",
+        "mean_gap_days",
+        "median_gap_days",
+        "gap_cv",
+        "major_versions",
+        "prerelease_share_12m"
+      ],
+      "macro_f1": 0.6590121690312235,
+      "accuracy": 0.6915239126281603,
+      "per_class": {
+        "low": {
+          "precision": 0.9393784153005464,
+          "recall": 0.7343478841276199,
+          "f1": 0.8243050872855323,
+          "support": 7491
+        },
+        "medium": {
+          "precision": 0.43184619176731576,
+          "recall": 0.46263533139688406,
+          "f1": 0.4467108618052014,
+          "support": 3787
+        },
+        "high": {
+          "precision": 0.6227979274611399,
+          "recall": 0.8149152542372882,
+          "f1": 0.7060205580029368,
+          "support": 4425
+        }
+      },
+      "confusion_matrix": [
+        [
+          5501,
+          1538,
+          452
+        ],
+        [
+          303,
+          1752,
+          1732
+        ],
+        [
+          52,
+          767,
+          3606
+        ]
+      ]
+    },
+    "npm_github": {
+      "ecosystem": "npm",
+      "model_version": "xgb-npm-2026-11-27-scan-github_basic-v2",
+      "train_rows": 29542,
+      "test_rows": 15703,
+      "features": [
+        "days_since_last_release",
+        "days_since_last_stable_release",
+        "releases_6m",
+        "releases_12m",
+        "releases_prev_12m",
+        "releases_trend",
+        "releases_total",
+        "age_days",
+        "mean_gap_days",
+        "median_gap_days",
+        "gap_cv",
+        "major_versions",
+        "prerelease_share_12m",
+        "commits_12m",
+        "days_since_last_commit",
+        "issues_opened_12m",
+        "issues_closed_12m",
+        "prs_merged_12m",
+        "commits_recent_6m",
+        "commits_prior_6m",
+        "issues_opened_recent_6m",
+        "issues_opened_prior_6m",
+        "issues_closed_recent_6m",
+        "issues_closed_prior_6m",
+        "prs_merged_recent_6m",
+        "prs_merged_prior_6m"
+      ],
+      "macro_f1": 0.7445174294186877,
+      "accuracy": 0.7652677832261351,
+      "per_class": {
+        "low": {
+          "precision": 0.9397708674304419,
+          "recall": 0.7665198237885462,
+          "f1": 0.8443496801705757,
+          "support": 7491
+        },
+        "medium": {
+          "precision": 0.5637615768226074,
+          "recall": 0.6268814364932664,
+          "f1": 0.5936484121030258,
+          "support": 3787
+        },
+        "high": {
+          "precision": 0.7248234856930509,
+          "recall": 0.8815819209039548,
+          "f1": 0.7955541959824615,
+          "support": 4425
+        }
+      },
+      "confusion_matrix": [
+        [
+          5742,
+          1341,
+          408
+        ],
+        [
+          340,
+          2374,
+          1073
+        ],
+        [
+          28,
+          496,
+          3901
+        ]
+      ]
+    },
+    "maven": {
+      "ecosystem": "maven",
+      "model_version": "xgb-maven-2026-11-27-scan-release_only-v1",
+      "train_rows": 845,
+      "test_rows": 427,
+      "features": [
+        "days_since_last_release",
+        "days_since_last_stable_release",
+        "releases_6m",
+        "releases_12m",
+        "releases_prev_12m",
+        "releases_trend",
+        "releases_total",
+        "age_days",
+        "mean_gap_days",
+        "median_gap_days",
+        "gap_cv",
+        "major_versions",
+        "prerelease_share_12m"
+      ],
+      "macro_f1": 0.4795104919498822,
+      "accuracy": 0.47540983606557374,
+      "per_class": {
+        "low": {
+          "precision": 0.04477611940298507,
+          "recall": 0.5294117647058824,
+          "f1": 0.08256880733944955,
+          "support": 17
+        },
+        "medium": {
+          "precision": 0.877906976744186,
+          "recall": 0.4265536723163842,
+          "f1": 0.5741444866920152,
+          "support": 354
+        },
+        "high": {
+          "precision": 0.7962962962962963,
+          "recall": 0.7678571428571429,
+          "f1": 0.7818181818181819,
+          "support": 56
+        }
+      },
+      "confusion_matrix": [
+        [
+          9,
+          8,
+          0
+        ],
+        [
+          192,
+          151,
+          11
+        ],
+        [
+          0,
+          13,
+          43
+        ]
+      ]
+    }
+  },
+  "feature_policy": "Release-only fallback and GitHub-assisted npm profile matching scan-time inputs."
+}

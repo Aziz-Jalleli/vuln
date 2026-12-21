@@ -1,0 +1,128 @@
+{
+  "method": "5-fold outer CV; each outer training fold tuned independently with 4-fold inner CV, 8 randomized parameter draws",
+  "seed": 43,
+  "n_rows": 9004,
+  "nested_oof_macro_f1": 0.7922129245885824,
+  "confusion_matrix_actual_rows_predicted_columns_low_medium_high": [
+    [
+      3452,
+      578,
+      173
+    ],
+    [
+      208,
+      1498,
+      434
+    ],
+    [
+      35,
+      279,
+      2347
+    ]
+  ],
+  "per_class": {
+    "low": {
+      "precision": 0.9342354533152909,
+      "recall": 0.82131810611468,
+      "f1": 0.8741453532539883,
+      "support": 4203
+    },
+    "medium": {
+      "precision": 0.6360934182590233,
+      "recall": 0.7,
+      "f1": 0.6665183537263626,
+      "support": 2140
+    },
+    "high": {
+      "precision": 0.7945159106296547,
+      "recall": 0.881999248402856,
+      "f1": 0.8359750667853962,
+      "support": 2661
+    }
+  },
+  "outer_folds": [
+    {
+      "fold": 1,
+      "n_validation": 1801,
+      "inner_best_cv_macro_f1": 0.7945650566695246,
+      "outer_validation_macro_f1": 0.8009357889742215,
+      "best_params": {
+        "subsample": 0.7,
+        "reg_lambda": 10.0,
+        "n_estimators": 200,
+        "min_child_weight": 5,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "colsample_bytree": 1.0
+      }
+    },
+    {
+      "fold": 2,
+      "n_validation": 1801,
+      "inner_best_cv_macro_f1": 0.8007740538472006,
+      "outer_validation_macro_f1": 0.7966524908342546,
+      "best_params": {
+        "subsample": 0.85,
+        "reg_lambda": 5.0,
+        "n_estimators": 100,
+        "min_child_weight": 1,
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "colsample_bytree": 0.85
+      }
+    },
+    {
+      "fold": 3,
+      "n_validation": 1801,
+      "inner_best_cv_macro_f1": 0.799490623938265,
+      "outer_validation_macro_f1": 0.7904505927381744,
+      "best_params": {
+        "subsample": 0.85,
+        "reg_lambda": 1.0,
+        "n_estimators": 100,
+        "min_child_weight": 1,
+        "max_depth": 6,
+        "learning_rate": 0.03,
+        "colsample_bytree": 0.7
+      }
+    },
+    {
+      "fold": 4,
+      "n_validation": 1801,
+      "inner_best_cv_macro_f1": 0.7979302673594465,
+      "outer_validation_macro_f1": 0.8050231928839185,
+      "best_params": {
+        "subsample": 0.85,
+        "reg_lambda": 1.0,
+        "n_estimators": 200,
+        "min_child_weight": 5,
+        "max_depth": 6,
+        "learning_rate": 0.03,
+        "colsample_bytree": 0.7
+      }
+    },
+    {
+      "fold": 5,
+      "n_validation": 1800,
+      "inner_best_cv_macro_f1": 0.7984936676374256,
+      "outer_validation_macro_f1": 0.7676030012602603,
+      "best_params": {
+        "subsample": 1.0,
+        "reg_lambda": 10.0,
+        "n_estimators": 200,
+        "min_child_weight": 1,
+        "max_depth": 4,
+        "learning_rate": 0.03,
+        "colsample_bytree": 0.85
+      }
+    }
+  ],
+  "comparison": {
+    "previous_non_nested_oof_macro_f1": 0.7938623924240784,
+    "previous_best_search_cv_macro_f1": 0.8027,
+    "nested_minus_non_nested_oof": -0.0016494678354960213,
+    "note": "Nested CV is a more honest training-only estimate after hyperparameter selection. The temporal held-out test remains the final generalization measure."
+  },
+  "elapsed_seconds": 127.44,
+  "held_out_test_loaded": false
+}

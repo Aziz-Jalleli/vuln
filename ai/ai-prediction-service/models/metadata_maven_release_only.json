@@ -1,0 +1,118 @@
+{
+  "model_version": "xgb-maven-2026-11-27-scan-release_only-v1",
+  "trained_at": "2026-12-05T14:30:53+00:00",
+  "trained_on": "maven release_only scan profile (845 labeled rows)",
+  "profile": "release_only",
+  "labels": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "features": [
+    "days_since_last_release",
+    "days_since_last_stable_release",
+    "releases_6m",
+    "releases_12m",
+    "releases_prev_12m",
+    "releases_trend",
+    "releases_total",
+    "age_days",
+    "mean_gap_days",
+    "median_gap_days",
+    "gap_cv",
+    "major_versions",
+    "prerelease_share_12m"
+  ],
+  "dataset": {
+    "ecosystem": "Maven",
+    "collected_at": "2026-11-27",
+    "train_rows": 845,
+    "test_rows": 427,
+    "train_artifacts": 423,
+    "test_artifacts": 427,
+    "train_repositories": 265,
+    "test_repositories": 266,
+    "train_labels": {
+      "low": 578,
+      "medium": 198,
+      "high": 69
+    },
+    "test_labels": {
+      "medium": 354,
+      "high": 56,
+      "low": 17
+    },
+    "feature_names": [
+      "days_since_last_release",
+      "days_since_last_stable_release",
+      "releases_6m",
+      "releases_12m",
+      "releases_prev_12m",
+      "releases_trend",
+      "releases_total",
+      "age_days",
+      "mean_gap_days",
+      "median_gap_days",
+      "gap_cv",
+      "major_versions",
+      "prerelease_share_12m",
+      "commits_12m",
+      "days_since_last_commit",
+      "issues_opened_12m",
+      "issues_closed_12m",
+      "prs_merged_12m"
+    ],
+    "label_policy": "Shared 12-month maintenance outcome policy; only rows with complete future commit and issue observations are retained."
+  },
+  "test_macro_f1": 0.4795104919498822,
+  "metrics": {
+    "macro_f1": 0.4795104919498822,
+    "accuracy": 0.47540983606557374,
+    "per_class": {
+      "low": {
+        "precision": 0.04477611940298507,
+        "recall": 0.5294117647058824,
+        "f1": 0.08256880733944955,
+        "support": 17
+      },
+      "medium": {
+        "precision": 0.877906976744186,
+        "recall": 0.4265536723163842,
+        "f1": 0.5741444866920152,
+        "support": 354
+      },
+      "high": {
+        "precision": 0.7962962962962963,
+        "recall": 0.7678571428571429,
+        "f1": 0.7818181818181819,
+        "support": 56
+      }
+    },
+    "confusion_matrix": [
+      [
+        9,
+        8,
+        0
+      ],
+      [
+        192,
+        151,
+        11
+      ],
+      [
+        0,
+        13,
+        43
+      ]
+    ]
+  },
+  "best_params": {
+    "subsample": 1.0,
+    "reg_lambda": 5.0,
+    "n_estimators": 200,
+    "min_child_weight": 5,
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "colsample_bytree": 1.0
+  }
+}

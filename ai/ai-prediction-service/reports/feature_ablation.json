@@ -1,0 +1,202 @@
+{
+  "protocol": {
+    "t_train": "2024-11-27",
+    "t_test": "2025-11-27",
+    "label_window_end_test": "2026-11-27",
+    "n_train": 8997,
+    "n_test": 9341,
+    "target": "Identical labels from dataset_test.csv for both variants; no current deprecated status.",
+    "github_coverage_filter": "commits_12m is present in both train and test rows"
+  },
+  "release_only": {
+    "macro_f1": 0.647589687455154,
+    "accuracy": 0.6838668236805481,
+    "per_class": {
+      "low": {
+        "precision": 0.918562201628756,
+        "recall": 0.7423967317294599,
+        "f1": 0.8211371909125141,
+        "support": 4406
+      },
+      "medium": {
+        "precision": 0.42123738481790257,
+        "recall": 0.4236540158870256,
+        "f1": 0.42244224422442245,
+        "support": 2266
+      },
+      "high": {
+        "precision": 0.6161096829477292,
+        "recall": 0.8081678531285126,
+        "f1": 0.6991896272285251,
+        "support": 2669
+      }
+    },
+    "cv_macro_f1": 0.7452634806222316,
+    "best_params": {
+      "subsample": 0.8,
+      "reg_lambda": 5.0,
+      "n_estimators": 300,
+      "min_child_weight": 5,
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "colsample_bytree": 1.0
+    }
+  },
+  "release_plus_commits": {
+    "macro_f1": 0.7284880788056598,
+    "accuracy": 0.7507761481640082,
+    "per_class": {
+      "low": {
+        "precision": 0.9173282233780454,
+        "recall": 0.7605537902859737,
+        "f1": 0.8316168259089217,
+        "support": 4406
+      },
+      "medium": {
+        "precision": 0.5482546201232033,
+        "recall": 0.589143865842895,
+        "f1": 0.5679642629227823,
+        "support": 2266
+      },
+      "high": {
+        "precision": 0.7153396864432832,
+        "recall": 0.8718621206444361,
+        "f1": 0.7858831475852752,
+        "support": 2669
+      }
+    },
+    "cv_macro_f1": 0.7850986535326906,
+    "best_params": {
+      "subsample": 0.8,
+      "reg_lambda": 5.0,
+      "n_estimators": 300,
+      "min_child_weight": 5,
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "colsample_bytree": 1.0
+    }
+  },
+  "release_commits_plus_issues": {
+    "macro_f1": 0.7362044023778568,
+    "accuracy": 0.7574135531527674,
+    "per_class": {
+      "low": {
+        "precision": 0.9221886169920264,
+        "recall": 0.7612346799818429,
+        "f1": 0.8340171577769488,
+        "support": 4406
+      },
+      "medium": {
+        "precision": 0.5579591836734694,
+        "recall": 0.6032656663724625,
+        "f1": 0.5797285835453775,
+        "support": 2266
+      },
+      "high": {
+        "precision": 0.7234173325138291,
+        "recall": 0.8819782690146122,
+        "f1": 0.7948674658112443,
+        "support": 2669
+      }
+    },
+    "cv_macro_f1": 0.7985779582959117,
+    "best_params": {
+      "subsample": 0.8,
+      "reg_lambda": 5.0,
+      "n_estimators": 300,
+      "min_child_weight": 5,
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "colsample_bytree": 1.0
+    }
+  },
+  "release_commits_issues_plus_merged_prs": {
+    "macro_f1": 0.734397824576507,
+    "accuracy": 0.7573064982335939,
+    "per_class": {
+      "low": {
+        "precision": 0.908969567538708,
+        "recall": 0.7728098048116205,
+        "f1": 0.835377821393523,
+        "support": 4406
+      },
+      "medium": {
+        "precision": 0.5689948892674617,
+        "recall": 0.589585172109444,
+        "f1": 0.5791070654529692,
+        "support": 2266
+      },
+      "high": {
+        "precision": 0.7185093932861103,
+        "recall": 0.8741101536155864,
+        "f1": 0.788708586883029,
+        "support": 2669
+      }
+    },
+    "cv_macro_f1": 0.8014423129266095,
+    "best_params": {
+      "subsample": 0.8,
+      "reg_lambda": 5.0,
+      "n_estimators": 300,
+      "min_child_weight": 10,
+      "max_depth": 5,
+      "learning_rate": 0.1,
+      "colsample_bytree": 0.8
+    }
+  },
+  "release_commits_issues_prs_plus_release_follow_rate": {
+    "macro_f1": 0.7394880696649393,
+    "accuracy": 0.7606252007279735,
+    "per_class": {
+      "low": {
+        "precision": 0.9244870041039671,
+        "recall": 0.7669087607807535,
+        "f1": 0.8383575238804118,
+        "support": 4406
+      },
+      "medium": {
+        "precision": 0.5662847790507365,
+        "recall": 0.6107678729037952,
+        "f1": 0.5876857749469214,
+        "support": 2266
+      },
+      "high": {
+        "precision": 0.7223935842072795,
+        "recall": 0.8774822030723117,
+        "f1": 0.7924209101674844,
+        "support": 2669
+      }
+    },
+    "cv_macro_f1": 0.8010496606510211,
+    "best_params": {
+      "subsample": 0.8,
+      "reg_lambda": 10.0,
+      "n_estimators": 200,
+      "min_child_weight": 5,
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "colsample_bytree": 1.0
+    }
+  },
+  "commits_minus_release_macro_f1_95ci": [
+    0.07186300069515686,
+    0.09017125879377756
+  ],
+  "issues_minus_commits_macro_f1_95ci": [
+    0.0025726886481843045,
+    0.013107419560985044
+  ],
+  "merged_prs_added_95ci": [
+    -0.006877060289948028,
+    0.0031747102235878243
+  ],
+  "release_follow_rate_added_95ci": [
+    -0.0001164042292223277,
+    0.010596843908137931
+  ],
+  "all_github_minus_release_macro_f1_95ci": [
+    0.07954878989557833,
+    0.09809831392307397
+  ],
+  "elapsed_seconds": 275.28
+}

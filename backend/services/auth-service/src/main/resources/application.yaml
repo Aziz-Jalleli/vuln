@@ -1,0 +1,56 @@
+server:
+  port: ${SERVER_PORT:8090}
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: ${AUTH_DB_URL:jdbc:postgresql://localhost:5432/vulnexus_auth}
+    username: ${AUTH_DB_USER:vulnexus}
+    password: ${AUTH_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${AUTH_DDL_AUTO:update}   # use Flyway/Liquibase migrations for real production
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}        # Gmail APP PASSWORD, supplied by environment only
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 8000
+      mail.smtp.writetimeout: 8000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+  instance:
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    prefer-ip-address: ${EUREKA_PREFER_IP:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+vulnexus:
+  auth:
+    jwt-secret: ${JWT_SECRET}                       # >= 32 bytes, identical in auth-service and api-gateway
+    access-ttl-minutes: ${ACCESS_TTL_MINUTES:15}
+    refresh-ttl-days: ${REFRESH_TTL_DAYS:7}
+    google-client-id: ${GOOGLE_CLIENT_ID:}
+    verify-url-template: ${VERIFY_URL_TEMPLATE:http://localhost:5173/verify-email?token=%s}
+    mail-from: ${MAIL_FROM:${MAIL_USERNAME:}}
+    admin-email: ${ADMIN_EMAIL:}
+    admin-password: ${ADMIN_PASSWORD:}
+    log-verification-links: ${LOG_VERIFICATION_LINKS:false}   # dev only: prints the link when no SMTP is set

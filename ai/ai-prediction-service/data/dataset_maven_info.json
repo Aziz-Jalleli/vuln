@@ -1,0 +1,49 @@
+{
+  "ecosystem": "Maven",
+  "collected_at": "2026-11-27",
+  "train_rows": 2940,
+  "test_rows": 1490,
+  "train_artifacts": 1478,
+  "test_artifacts": 1490,
+  "train_repositories": 966,
+  "test_repositories": 973,
+  "train_labels": {
+    "low": 1617,
+    "medium": 772,
+    "high": 551
+  },
+  "test_labels": {
+    "medium": 1090,
+    "high": 342,
+    "low": 58
+  },
+  "feature_names": [
+    "days_since_last_release",
+    "days_since_last_stable_release",
+    "releases_6m",
+    "releases_12m",
+    "releases_prev_12m",
+    "releases_trend",
+    "releases_total",
+    "age_days",
+    "mean_gap_days",
+    "median_gap_days",
+    "gap_cv",
+    "major_versions",
+    "prerelease_share_12m",
+    "commits_12m",
+    "days_since_last_commit",
+    "issues_opened_12m",
+    "issues_closed_12m",
+    "prs_merged_12m",
+    "commits_recent_6m",
+    "commits_prior_6m",
+    "issues_opened_recent_6m",
+    "issues_opened_prior_6m",
+    "issues_closed_recent_6m",
+    "issues_closed_prior_6m",
+    "prs_merged_recent_6m",
+    "prs_merged_prior_6m"
+  ],
+  "label_policy": "Shared 12-month maintenance outcome policy; only rows with complete future commit and issue observations are retained."
+}

@@ -1,0 +1,275 @@
+{
+  "candidate_policy": {
+    "low": "2 or more npm releases during the following 12 months",
+    "medium": "exactly 1 npm release during the following 12 months",
+    "high": "0 npm releases during the following 12 months",
+    "github_activity_used_in_label": false,
+    "dated_deprecation_or_archive_override": false
+  },
+  "comparison_design": {
+    "same_common_rows_and_features": true,
+    "train_rows": 9004,
+    "test_rows": 9348,
+    "current_policy_parameters_from": "xgb-npm-2026-11-27-release-pr-links-v7",
+    "candidate_policy_parameters_tuned_on_training_only": true,
+    "held_out_test_used_for_tuning": false
+  },
+  "same_rows_label_agreement": {
+    "train": 0.7450022212350067,
+    "test": 0.7489302524604193,
+    "test_cross_tab_actual_current_rows_candidate_columns_low_medium_high": [
+      [
+        4031,
+        381,
+        0
+      ],
+      [
+        0,
+        300,
+        1966
+      ],
+      [
+        0,
+        0,
+        2670
+      ]
+    ]
+  },
+  "results": {
+    "current_activity_policy": {
+      "train_label_distribution": {
+        "medium": 2140,
+        "high": 2661,
+        "low": 4203
+      },
+      "test_label_distribution": {
+        "high": 2670,
+        "low": 4412,
+        "medium": 2266
+      },
+      "tuning_on_training_only": null,
+      "parameters_used": {
+        "subsample": 0.85,
+        "reg_lambda": 1.0,
+        "n_estimators": 100,
+        "min_child_weight": 5,
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "colsample_bytree": 1.0
+      },
+      "training_oof": {
+        "macro_f1": 0.7938623924240784,
+        "accuracy": 0.8134162594402488,
+        "per_class": {
+          "low": {
+            "precision": 0.9300476947535771,
+            "recall": 0.8351177730192719,
+            "f1": 0.8800300864986838,
+            "support": 4203
+          },
+          "medium": {
+            "precision": 0.6512549537648613,
+            "recall": 0.6911214953271028,
+            "f1": 0.6705962366810247,
+            "support": 2140
+          },
+          "high": {
+            "precision": 0.7891179452517743,
+            "recall": 0.877489665539271,
+            "f1": 0.8309608540925267,
+            "support": 2661
+          }
+        },
+        "confusion_matrix_actual_rows_predicted_columns_low_medium_high": [
+          [
+            3510,
+            508,
+            185
+          ],
+          [
+            222,
+            1479,
+            439
+          ],
+          [
+            42,
+            284,
+            2335
+          ]
+        ]
+      },
+      "held_out_test": {
+        "macro_f1": 0.7430700027594762,
+        "accuracy": 0.766260162601626,
+        "per_class": {
+          "low": {
+            "precision": 0.9204909284951974,
+            "recall": 0.7819582955575702,
+            "f1": 0.8455882352941176,
+            "support": 4412
+          },
+          "medium": {
+            "precision": 0.5852395338800173,
+            "recall": 0.5984112974404237,
+            "f1": 0.5917521274274493,
+            "support": 2266
+          },
+          "high": {
+            "precision": 0.7179409077063661,
+            "recall": 0.8827715355805243,
+            "f1": 0.7918696455568621,
+            "support": 2670
+          }
+        },
+        "confusion_matrix_actual_rows_predicted_columns_low_medium_high": [
+          [
+            3450,
+            677,
+            285
+          ],
+          [
+            269,
+            1356,
+            641
+          ],
+          [
+            29,
+            284,
+            2357
+          ]
+        ]
+      }
+    },
+    "release_only_candidate": {
+      "train_label_distribution": {
+        "high": 4490,
+        "medium": 778,
+        "low": 3736
+      },
+      "test_label_distribution": {
+        "high": 4636,
+        "low": 4031,
+        "medium": 681
+      },
+      "tuning_on_training_only": {
+        "cv_macro_f1": 0.7335874444938942,
+        "best_params": {
+          "subsample": 0.7,
+          "reg_lambda": 5.0,
+          "n_estimators": 200,
+          "min_child_weight": 5,
+          "max_depth": 6,
+          "learning_rate": 0.03,
+          "colsample_bytree": 1.0
+        }
+      },
+      "parameters_used": {
+        "subsample": 0.7,
+        "reg_lambda": 5.0,
+        "n_estimators": 200,
+        "min_child_weight": 5,
+        "max_depth": 6,
+        "learning_rate": 0.03,
+        "colsample_bytree": 1.0
+      },
+      "training_oof": {
+        "macro_f1": 0.6894815733024021,
+        "accuracy": 0.7788760550866282,
+        "per_class": {
+          "low": {
+            "precision": 0.9192413582135209,
+            "recall": 0.8043361884368309,
+            "f1": 0.8579586009992862,
+            "support": 3736
+          },
+          "medium": {
+            "precision": 0.2686066032456631,
+            "recall": 0.6169665809768637,
+            "f1": 0.3742690058479532,
+            "support": 778
+          },
+          "high": {
+            "precision": 0.8936170212765957,
+            "recall": 0.7857461024498886,
+            "f1": 0.8362171130599668,
+            "support": 4490
+          }
+        },
+        "confusion_matrix_actual_rows_predicted_columns_low_medium_high": [
+          [
+            3005,
+            495,
+            236
+          ],
+          [
+            114,
+            480,
+            184
+          ],
+          [
+            150,
+            812,
+            3528
+          ]
+        ]
+      },
+      "held_out_test": {
+        "macro_f1": 0.6211607116924122,
+        "accuracy": 0.7411210954214805,
+        "per_class": {
+          "low": {
+            "precision": 0.9176251165682313,
+            "recall": 0.7323244852393946,
+            "f1": 0.8145695364238411,
+            "support": 4031
+          },
+          "medium": {
+            "precision": 0.1541019955654102,
+            "recall": 0.40822320117474303,
+            "f1": 0.22374245472837023,
+            "support": 681
+          },
+          "high": {
+            "precision": 0.8546336954009707,
+            "recall": 0.7976704055220017,
+            "f1": 0.8251701439250251,
+            "support": 4636
+          }
+        },
+        "confusion_matrix_actual_rows_predicted_columns_low_medium_high": [
+          [
+            2952,
+            754,
+            325
+          ],
+          [
+            99,
+            278,
+            304
+          ],
+          [
+            166,
+            772,
+            3698
+          ]
+        ]
+      }
+    }
+  },
+  "release_only_policy_potential_full_coverage": {
+    "eligible_train_packages": 9543,
+    "eligible_test_packages": 9909,
+    "train_label_distribution": {
+      "high": 4864,
+      "medium": 830,
+      "low": 3849
+    },
+    "test_label_distribution": {
+      "high": 5028,
+      "low": 4163,
+      "medium": 718
+    },
+    "note": "Potential candidate rows from all histories with releases known by the cutoff; the controlled model comparison above intentionally uses only common existing labeled rows."
+  },
+  "interpretation": "Scores are each measured against their own label definition. They are not directly comparable as if the target meaning were unchanged. The release-only policy is clearer for release activity, but does not measure repository maintenance or package safety."
+}

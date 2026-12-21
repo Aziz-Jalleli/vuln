@@ -1,0 +1,85 @@
+{
+  "model_version": "xgb-maven-2026-11-27-temporal-v2",
+  "trained_at": "2026-12-04T18:19:30+00:00",
+  "labels": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "features": [
+    "days_since_last_release",
+    "days_since_last_stable_release",
+    "releases_6m",
+    "releases_12m",
+    "releases_prev_12m",
+    "releases_trend",
+    "releases_total",
+    "age_days",
+    "mean_gap_days",
+    "median_gap_days",
+    "gap_cv",
+    "major_versions",
+    "prerelease_share_12m",
+    "commits_12m",
+    "days_since_last_commit",
+    "issues_opened_12m",
+    "issues_closed_12m",
+    "prs_merged_12m"
+  ],
+  "dataset": {
+    "ecosystem": "Maven",
+    "collected_at": "2026-11-27",
+    "train_rows": 845,
+    "test_rows": 427,
+    "train_artifacts": 423,
+    "test_artifacts": 427,
+    "train_repositories": 265,
+    "test_repositories": 266,
+    "train_labels": {
+      "low": 578,
+      "medium": 198,
+      "high": 69
+    },
+    "test_labels": {
+      "medium": 354,
+      "high": 56,
+      "low": 17
+    },
+    "feature_names": [
+      "days_since_last_release",
+      "days_since_last_stable_release",
+      "releases_6m",
+      "releases_12m",
+      "releases_prev_12m",
+      "releases_trend",
+      "releases_total",
+      "age_days",
+      "mean_gap_days",
+      "median_gap_days",
+      "gap_cv",
+      "major_versions",
+      "prerelease_share_12m",
+      "commits_12m",
+      "days_since_last_commit",
+      "issues_opened_12m",
+      "issues_closed_12m",
+      "prs_merged_12m"
+    ],
+    "label_policy": "Shared 12-month maintenance outcome policy; only rows with complete future commit and issue observations are retained."
+  },
+  "test_macro_f1": 0.4777100641178311,
+  "trained_on": "Maven artifacts, grouped by upstream repository (845 labeled snapshots)",
+  "versions": {
+    "xgboost": "3.4.1",
+    "scikit-learn": "1.9.1"
+  },
+  "best_params": {
+    "subsample": 1.0,
+    "reg_lambda": 5.0,
+    "n_estimators": 200,
+    "min_child_weight": 5,
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "colsample_bytree": 1.0
+  }
+}

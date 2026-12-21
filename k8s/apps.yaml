@@ -1,0 +1,701 @@
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "eureka-server"
+spec:
+  replicas: 1
+  strategy:
+    type: "Recreate"
+  selector:
+    matchLabels:
+      app: "eureka-server"
+  template:
+    metadata:
+      labels:
+        app: "eureka-server"
+    spec:
+      enableServiceLinks: false
+      containers:
+        -
+          name: "eureka-server"
+          image: "vulnexus/eureka-server:__IMAGE_TAG__"
+          imagePullPolicy: "Never"
+          ports:
+            -
+              containerPort: 8761
+          env:
+            -
+              name: "JAVA_TOOL_OPTIONS"
+              value: "-Xms32m -Xmx256m -XX:ActiveProcessorCount=2"
+          readinessProbe:
+            tcpSocket:
+              port: 8761
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+---
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "eureka-server"
+spec:
+  selector:
+    app: "eureka-server"
+  ports:
+    -
+      port: 8761
+      targetPort: 8761
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "api-gateway"
+spec:
+  replicas: 1
+  strategy:
+    type: "Recreate"
+  selector:
+    matchLabels:
+      app: "api-gateway"
+  template:
+    metadata:
+      labels:
+        app: "api-gateway"
+    spec:
+      enableServiceLinks: false
+      containers:
+        -
+          name: "api-gateway"
+          image: "vulnexus/api-gateway:__IMAGE_TAG__"
+          imagePullPolicy: "Never"
+          ports:
+            -
+              containerPort: 8080
+          env:
+            -
+              name: "JAVA_TOOL_OPTIONS"
+              value: "-Xms32m -Xmx256m -XX:ActiveProcessorCount=2"
+            -
+              name: "EUREKA_SERVER_URL"
+              value: "http://eureka-server:8761/eureka/"
+            -
+              name: "EUREKA_INSTANCE_HOSTNAME"
+              value: "api-gateway"
+            -
+              name: "JWT_SECRET"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "JWT_SECRET"
+            -
+              name: "REDIS_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "REDIS_PASSWORD"
+            -
+              name: "REDIS_HOST"
+              value: "redis"
+            -
+              name: "FRONTEND_ORIGIN"
+              value: "http://localhost:5173"
+            -
+              name: "TRAINING_API_KEY"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "TRAINING_API_KEY"
+                  optional: true
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+---
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "api-gateway"
+spec:
+  selector:
+    app: "api-gateway"
+  ports:
+    -
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "auth-service"
+spec:
+  replicas: 1
+  strategy:
+    type: "Recreate"
+  selector:
+    matchLabels:
+      app: "auth-service"
+  template:
+    metadata:
+      labels:
+        app: "auth-service"
+    spec:
+      enableServiceLinks: false
+      containers:
+        -
+          name: "auth-service"
+          image: "vulnexus/auth-service:__IMAGE_TAG__"
+          imagePullPolicy: "Never"
+          ports:
+            -
+              containerPort: 8090
+          env:
+            -
+              name: "JAVA_TOOL_OPTIONS"
+              value: "-Xms32m -Xmx256m -XX:ActiveProcessorCount=2"
+            -
+              name: "EUREKA_SERVER_URL"
+              value: "http://eureka-server:8761/eureka/"
+            -
+              name: "EUREKA_INSTANCE_HOSTNAME"
+              value: "auth-service"
+            -
+              name: "JWT_SECRET"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "JWT_SECRET"
+            -
+              name: "AUTH_DB_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "DB_PASSWORD"
+            -
+              name: "AUTH_DB_URL"
+              value: "jdbc:postgresql://auth-db:5432/vulnexus_auth"
+            -
+              name: "AUTH_DB_USER"
+              value: "vulnexus_auth"
+            -
+              name: "ADMIN_EMAIL"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "ADMIN_EMAIL"
+                  optional: true
+            -
+              name: "ADMIN_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "ADMIN_PASSWORD"
+                  optional: true
+            -
+              name: "MAIL_USERNAME"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "MAIL_USERNAME"
+                  optional: true
+            -
+              name: "MAIL_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "MAIL_PASSWORD"
+                  optional: true
+            -
+              name: "MAIL_FROM"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "MAIL_FROM"
+                  optional: true
+            -
+              name: "VERIFY_URL_TEMPLATE"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "VERIFY_URL_TEMPLATE"
+                  optional: true
+            -
+              name: "LOG_VERIFICATION_LINKS"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "LOG_VERIFICATION_LINKS"
+                  optional: true
+            -
+              name: "REDIS_HOST"
+              value: "redis"
+            -
+              name: "REDIS_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "REDIS_PASSWORD"
+          readinessProbe:
+            tcpSocket:
+              port: 8090
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+---
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "auth-service"
+spec:
+  selector:
+    app: "auth-service"
+  ports:
+    -
+      port: 8090
+      targetPort: 8090
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "analyse-depot"
+spec:
+  replicas: 1
+  strategy:
+    type: "Recreate"
+  selector:
+    matchLabels:
+      app: "analyse-depot"
+  template:
+    metadata:
+      labels:
+        app: "analyse-depot"
+    spec:
+      enableServiceLinks: false
+      containers:
+        -
+          name: "analyse-depot"
+          image: "vulnexus/analyse-depot:__IMAGE_TAG__"
+          imagePullPolicy: "Never"
+          ports:
+            -
+              containerPort: 8080
+          env:
+            -
+              name: "JAVA_TOOL_OPTIONS"
+              value: "-Xms32m -Xmx256m -XX:ActiveProcessorCount=2"
+            -
+              name: "EUREKA_SERVER_URL"
+              value: "http://eureka-server:8761/eureka/"
+            -
+              name: "EUREKA_INSTANCE_HOSTNAME"
+              value: "analyse-depot"
+            -
+              name: "POSTGRES_USER"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "POSTGRES_USER"
+            -
+              name: "POSTGRES_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "POSTGRES_PASSWORD"
+            -
+              name: "POSTGRES_DB"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "POSTGRES_DB"
+            -
+              name: "SPRING_DATASOURCE_URL"
+              value: "jdbc:postgresql://db:5432/$(POSTGRES_DB)"
+            -
+              name: "SPRING_DATASOURCE_USERNAME"
+              value: "$(POSTGRES_USER)"
+            -
+              name: "SPRING_DATASOURCE_PASSWORD"
+              value: "$(POSTGRES_PASSWORD)"
+            -
+              name: "AI_SERVICE_URL"
+              value: "http://risk-prediction:8000"
+            -
+              name: "VULNERABILITY_SERVICE_URL"
+              value: "http://veille-vulnerabilites:8080"
+            -
+              name: "GITHUB_TOKEN"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "GITHUB_TOKEN"
+                  optional: true
+          readinessProbe:
+            httpGet:
+              path: "/health"
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+---
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "analyse-depot"
+spec:
+  selector:
+    app: "analyse-depot"
+  ports:
+    -
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "graphe-dependances"
+spec:
+  replicas: 1
+  strategy:
+    type: "Recreate"
+  selector:
+    matchLabels:
+      app: "graphe-dependances"
+  template:
+    metadata:
+      labels:
+        app: "graphe-dependances"
+    spec:
+      enableServiceLinks: false
+      containers:
+        -
+          name: "graphe-dependances"
+          image: "vulnexus/graphe-dependances:__IMAGE_TAG__"
+          imagePullPolicy: "Never"
+          ports:
+            -
+              containerPort: 8080
+          env:
+            -
+              name: "JAVA_TOOL_OPTIONS"
+              value: "-Xms32m -Xmx256m -XX:ActiveProcessorCount=2"
+            -
+              name: "EUREKA_SERVER_URL"
+              value: "http://eureka-server:8761/eureka/"
+            -
+              name: "EUREKA_INSTANCE_HOSTNAME"
+              value: "graphe-dependances"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+---
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "graphe-dependances"
+spec:
+  selector:
+    app: "graphe-dependances"
+  ports:
+    -
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "veille-vulnerabilites"
+spec:
+  replicas: 1
+  strategy:
+    type: "Recreate"
+  selector:
+    matchLabels:
+      app: "veille-vulnerabilites"
+  template:
+    metadata:
+      labels:
+        app: "veille-vulnerabilites"
+    spec:
+      enableServiceLinks: false
+      containers:
+        -
+          name: "veille-vulnerabilites"
+          image: "vulnexus/veille-vulnerabilites:__IMAGE_TAG__"
+          imagePullPolicy: "Never"
+          ports:
+            -
+              containerPort: 8080
+          env:
+            -
+              name: "JAVA_TOOL_OPTIONS"
+              value: "-Xms32m -Xmx256m -XX:ActiveProcessorCount=2"
+            -
+              name: "EUREKA_SERVER_URL"
+              value: "http://eureka-server:8761/eureka/"
+            -
+              name: "EUREKA_INSTANCE_HOSTNAME"
+              value: "veille-vulnerabilites"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+---
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "veille-vulnerabilites"
+spec:
+  selector:
+    app: "veille-vulnerabilites"
+  ports:
+    -
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "ai-assistant"
+spec:
+  replicas: 1
+  strategy:
+    type: "Recreate"
+  selector:
+    matchLabels:
+      app: "ai-assistant"
+  template:
+    metadata:
+      labels:
+        app: "ai-assistant"
+    spec:
+      enableServiceLinks: false
+      containers:
+        -
+          name: "ai-assistant"
+          image: "vulnexus/ai-assistant:__IMAGE_TAG__"
+          imagePullPolicy: "Never"
+          ports:
+            -
+              containerPort: 8080
+          env:
+            -
+              name: "JAVA_TOOL_OPTIONS"
+              value: "-Xms32m -Xmx256m -XX:ActiveProcessorCount=2"
+            -
+              name: "EUREKA_SERVER_URL"
+              value: "http://eureka-server:8761/eureka/"
+            -
+              name: "EUREKA_INSTANCE_HOSTNAME"
+              value: "ai-assistant"
+            -
+              name: "POSTGRES_USER"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "POSTGRES_USER"
+            -
+              name: "POSTGRES_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "POSTGRES_PASSWORD"
+            -
+              name: "POSTGRES_DB"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "POSTGRES_DB"
+            -
+              name: "SPRING_DATASOURCE_URL"
+              value: "jdbc:postgresql://db:5432/$(POSTGRES_DB)"
+            -
+              name: "SPRING_DATASOURCE_USERNAME"
+              value: "$(POSTGRES_USER)"
+            -
+              name: "SPRING_DATASOURCE_PASSWORD"
+              value: "$(POSTGRES_PASSWORD)"
+            -
+              name: "API_GATEWAY_URL"
+              value: "http://api-gateway:8080"
+            -
+              name: "OLLAMA_BASE_URL"
+              value: "http://host.minikube.internal:11434"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+---
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "ai-assistant"
+spec:
+  selector:
+    app: "ai-assistant"
+  ports:
+    -
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "risk-prediction"
+spec:
+  replicas: 1
+  strategy:
+    type: "Recreate"
+  selector:
+    matchLabels:
+      app: "risk-prediction"
+  template:
+    metadata:
+      labels:
+        app: "risk-prediction"
+    spec:
+      enableServiceLinks: false
+      containers:
+        -
+          name: "risk-prediction"
+          image: "vulnexus/risk-prediction:__IMAGE_TAG__"
+          imagePullPolicy: "Never"
+          ports:
+            -
+              containerPort: 8000
+          env:
+            -
+              name: "EUREKA_SERVER_URL"
+              value: "http://eureka-server:8761/eureka/"
+            -
+              name: "EUREKA_INSTANCE_HOSTNAME"
+              value: "risk-prediction"
+            -
+              name: "EUREKA_APP_NAME"
+              value: "RISK-PREDICTION"
+            -
+              name: "EUREKA_INSTANCE_PORT"
+              value: "8000"
+            -
+              name: "MODEL_DIR"
+              value: "/srv/models"
+            -
+              name: "DATA_DIR"
+              value: "/srv/data"
+            -
+              name: "CANDIDATE_DIR"
+              value: "/srv/candidates"
+            -
+              name: "V1_MAVEN_USES_V2"
+              value: "true"
+            -
+              name: "GITHUB_TOKEN"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "GITHUB_TOKEN"
+                  optional: true
+            -
+              name: "TRAINING_API_KEY"
+              valueFrom:
+                secretKeyRef:
+                  name: "vulnexus-config"
+                  key: "TRAINING_API_KEY"
+                  optional: true
+          readinessProbe:
+            httpGet:
+              path: "/health"
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+          volumeMounts:
+            -
+              name: "ai-data"
+              mountPath: "/srv/data"
+            -
+              name: "ai-candidates"
+              mountPath: "/srv/candidates"
+      volumes:
+        -
+          name: "ai-data"
+          persistentVolumeClaim:
+            claimName: "ai-data"
+        -
+          name: "ai-candidates"
+          persistentVolumeClaim:
+            claimName: "ai-candidates"
+---
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "risk-prediction"
+spec:
+  selector:
+    app: "risk-prediction"
+  ports:
+    -
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "frontend"
+spec:
+  replicas: 1
+  strategy:
+    type: "Recreate"
+  selector:
+    matchLabels:
+      app: "frontend"
+  template:
+    metadata:
+      labels:
+        app: "frontend"
+    spec:
+      enableServiceLinks: false
+      containers:
+        -
+          name: "frontend"
+          image: "vulnexus/frontend:__IMAGE_TAG__"
+          imagePullPolicy: "Never"
+          ports:
+            -
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: "/"
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+---
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "frontend"
+spec:
+  selector:
+    app: "frontend"
+  ports:
+    -
+      port: 80
+      targetPort: 80
+

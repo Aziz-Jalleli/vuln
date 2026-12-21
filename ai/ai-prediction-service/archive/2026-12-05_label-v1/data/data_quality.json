@@ -1,0 +1,155 @@
+{
+  "generated_at": "2026-12-05T14:24:22+00:00",
+  "overall": "review",
+  "checks": [
+    {
+      "name": "npm history has valid package rows",
+      "status": "pass",
+      "value": 17333
+    },
+    {
+      "name": "npm fetch errors",
+      "status": "warn",
+      "value": 7
+    },
+    {
+      "name": "duplicate successful npm package records",
+      "status": "pass",
+      "value": 0
+    },
+    {
+      "name": "invalid release dates",
+      "status": "pass",
+      "value": 0
+    },
+    {
+      "name": "release rows beyond the temporal cutoff (excluded)",
+      "status": "info",
+      "value": 3000
+    },
+    {
+      "name": "GitHub commit collection gaps",
+      "status": "warn",
+      "value": 1490
+    },
+    {
+      "name": "GitHub issue collection gaps",
+      "status": "warn",
+      "value": 1
+    },
+    {
+      "name": "merged pull request feature coverage",
+      "status": "pass",
+      "value": {
+        "train": 29542,
+        "test": 15703
+      }
+    },
+    {
+      "name": "release-to-merged-PR link feature coverage",
+      "status": "pass",
+      "value": {
+        "train": 29542,
+        "test": 15703
+      }
+    },
+    {
+      "name": "GitHub repository metadata agrees across collectors",
+      "status": "pass",
+      "value": {
+        "compared": 15842,
+        "mismatches": 0
+      }
+    },
+    {
+      "name": "one row per package and snapshot",
+      "status": "pass",
+      "value": {
+        "train_duplicates": 0,
+        "test_duplicates": 0
+      }
+    },
+    {
+      "name": "no infinite feature values",
+      "status": "pass",
+      "value": 0
+    },
+    {
+      "name": "all three labels present in test",
+      "status": "pass",
+      "value": {
+        "low": 7491,
+        "high": 4425,
+        "medium": 3787
+      }
+    }
+  ],
+  "npm_history": {
+    "raw_history_records": 17340,
+    "successful_unique_package_histories": 17333,
+    "npm_fetch_errors": 7,
+    "npm_errors_by_type": {
+      "404": 7
+    },
+    "duplicate_successful_package_records": 0,
+    "invalid_release_rows_excluded": 0,
+    "unpublished_release_rows_ignored": 208,
+    "future_release_rows_excluded": 3000,
+    "duplicate_release_rows_excluded": 0,
+    "packages_without_valid_releases_excluded": 0,
+    "valid_release_rows": 3442740
+  },
+  "github_commit_collection": {
+    "records": 17760,
+    "successful_records": 16270,
+    "error_records": 1490,
+    "duplicate_successful_packages": 0
+  },
+  "github_issue_collection": {
+    "records": 15843,
+    "successful_records": 15842,
+    "error_records": 1,
+    "duplicate_successful_packages": 0
+  },
+  "github_release_pr_link_collection": {
+    "records": 16342,
+    "successful_records": 16342,
+    "error_records": 0,
+    "duplicate_successful_packages": 0
+  },
+  "github_repository_comparison": {
+    "packages_compared": 15842,
+    "mismatches": 0
+  },
+  "train_test": {
+    "train_rows": 29542,
+    "test_rows": 15703,
+    "train_label_distribution": {
+      "low": 14231,
+      "high": 8280,
+      "medium": 7031
+    },
+    "train_label_distribution_by_snapshot": {
+      "early": {
+        "low": 7145,
+        "high": 3843,
+        "medium": 3418
+      },
+      "train": {
+        "low": 7086,
+        "high": 4437,
+        "medium": 3613
+      }
+    },
+    "test_label_distribution": {
+      "low": 7491,
+      "high": 4425,
+      "medium": 3787
+    },
+    "train_missing_feature_cells": 14869,
+    "test_missing_feature_cells": 8653,
+    "train_duplicate_packages": 0,
+    "test_duplicate_packages": 0,
+    "infinite_feature_values": 0
+  }
+}

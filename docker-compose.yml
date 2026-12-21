@@ -1,0 +1,228 @@
+# Base vectorielle locale : PostgreSQL 16 + extension pgvector.
+# Démarrage : cp .env.example .env && docker compose --profile scan up -d --build
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: vectordb
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"      # local machine only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Les scripts de ce dossier s'exécutent une seule fois, à la création du volume.
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  auth-db:
+    profiles: [scan, microservices, rag]
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vulnexus_auth
+      POSTGRES_USER: vulnexus_auth
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - auth-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vulnexus_auth -d vulnexus_auth"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    profiles: [scan, microservices, rag]
+    image: redis:7
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  auth-service:
+    profiles: [scan, microservices, rag]
+    build:
+      context: ./backend/services/auth-service
+    environment:
+      AUTH_DB_URL: jdbc:postgresql://auth-db:5432/vulnexus_auth
+      AUTH_DB_USER: vulnexus_auth
+      AUTH_DB_PASSWORD: ${DB_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: auth-service
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      VERIFY_URL_TEMPLATE: ${VERIFY_URL_TEMPLATE:-http://localhost:5173/verify-email?token=%s}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      LOG_VERIFICATION_LINKS: ${LOG_VERIFICATION_LINKS:-false}
+    depends_on:
+      auth-db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  risk-prediction:
+    profiles: [ai, scan, microservices]
+    build:
+      context: ./ai/ai-prediction-service
+    environment:
+      MODEL_DIR: /srv/models
+      V1_MAVEN_USES_V2: "true"
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka
+      EUREKA_APP_NAME: RISK-PREDICTION
+      EUREKA_INSTANCE_HOSTNAME: risk-prediction
+      EUREKA_INSTANCE_PORT: 8000
+      DATA_DIR: /srv/data
+      CANDIDATE_DIR: /srv/candidates
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      TRAINING_API_KEY: ${TRAINING_API_KEY:-}
+      V2_TRAIN_BOOTSTRAP: ${V2_TRAIN_BOOTSTRAP:-1000}
+    volumes:
+      - ai-data:/srv/data
+      - ai-candidates:/srv/candidates
+    ports:
+      - "127.0.0.1:8000:8000"      # local machine only (live demo keeps working)
+    depends_on:
+      eureka-server:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  ai-assistant:
+    profiles: [rag]
+    build:
+      context: ./backend/services/ai-assistant
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-llama3.1:8b}
+      OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-nomic-embed-text}
+      API_GATEWAY_URL: http://api-gateway:8080
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: ai-assistant
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      api-gateway:
+        condition: service_started
+
+  veille-vulnerabilites:
+    profiles: [scan, microservices]
+    build:
+      context: ./backend/services/veille-vulnerabilites
+    environment:
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_HOSTNAME: veille-vulnerabilites
+      OSV_API_URL: https://api.osv.dev
+    # no "ports:" : reachable only through the gateway
+    depends_on:
+      eureka-server:
+        condition: service_started
+
+  graphe-dependances:
+    profiles: [scan, microservices]
+    build:
+      context: ./backend/services/graphe-dependances
+    environment:
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_HOSTNAME: graphe-dependances
+    # no "ports:" : reachable only through the gateway
+    depends_on:
+      eureka-server:
+        condition: service_started
+
+  analyse-depot:
+    profiles: [scan, microservices]
+    build:
+      context: ./backend/services/analyse-depot
+    environment:
+      AI_SERVICE_URL: http://risk-prediction
+      VULNERABILITY_SERVICE_URL: http://veille-vulnerabilites
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: analyse-depot
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    # no "ports:" : scans must go through the gateway (and its permission checks)
+    depends_on:
+      db:
+        condition: service_healthy
+      risk-prediction:
+        condition: service_healthy
+      veille-vulnerabilites:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+
+  eureka-server:
+    profiles: [ai, scan, microservices, rag]
+    build:
+      context: ./eureka-server
+    ports:
+      - "127.0.0.1:8762:8761"      # host port changed; container port remains 8761
+
+  api-gateway:
+    profiles: [scan, microservices, rag]
+    build:
+      context: ./backend/gateway
+    environment:
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: api-gateway
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      TRAINING_API_KEY: ${TRAINING_API_KEY:-}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5173}
+    ports:
+      - "127.0.0.1:8085:8080"      # local gateway; container port remains 8080
+    depends_on:
+      eureka-server:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+  frontend:
+    profiles: [scan, microservices, rag]
+    build:
+      context: ./frontend/frontend
+      args:
+        VITE_API_URL: ""
+        VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      api-gateway:
+        condition: service_started
+
+volumes:
+  pgdata:
+  auth-db-data:
+  ai-data:
+  ai-candidates:

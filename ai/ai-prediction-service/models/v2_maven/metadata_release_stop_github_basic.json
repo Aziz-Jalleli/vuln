@@ -1,0 +1,161 @@
+{
+  "ecosystem": "maven",
+  "model_version": "xgb-maven-2026-11-27-v2-release-continuation-release_stop_github_basic",
+  "trained_at": "2026-12-15T12:05:55+00:00",
+  "label_policy_version": "v2-release-continuation",
+  "target": "release_stop",
+  "labels": [
+    "continue",
+    "stop"
+  ],
+  "profile": "github_basic",
+  "features": [
+    "days_since_last_release",
+    "days_since_last_stable_release",
+    "releases_6m",
+    "releases_12m",
+    "releases_prev_12m",
+    "releases_trend",
+    "releases_total",
+    "age_days",
+    "mean_gap_days",
+    "median_gap_days",
+    "gap_cv",
+    "major_versions",
+    "prerelease_share_12m",
+    "commits_12m",
+    "days_since_last_commit",
+    "issues_opened_12m",
+    "issues_closed_12m",
+    "prs_merged_12m",
+    "commits_recent_6m",
+    "commits_prior_6m",
+    "issues_opened_recent_6m",
+    "issues_opened_prior_6m",
+    "issues_closed_recent_6m",
+    "issues_closed_prior_6m",
+    "prs_merged_recent_6m",
+    "prs_merged_prior_6m"
+  ],
+  "feature_labels": {
+    "days_since_last_release": "jours depuis la derni\u00e8re version",
+    "days_since_last_stable_release": "jours depuis la derni\u00e8re version stable",
+    "releases_6m": "versions publi\u00e9es sur 6 mois",
+    "releases_12m": "versions publi\u00e9es sur 12 mois",
+    "releases_prev_12m": "versions publi\u00e9es entre 12 et 24 mois",
+    "releases_trend": "\u00e9volution du rythme de publication (12 mois vs 12 mois pr\u00e9c\u00e9dents)",
+    "releases_total": "nombre total de versions",
+    "age_days": "\u00e2ge du paquet (jours)",
+    "mean_gap_days": "d\u00e9lai moyen entre deux versions (jours)",
+    "median_gap_days": "d\u00e9lai m\u00e9dian entre deux versions (jours)",
+    "gap_cv": "irr\u00e9gularit\u00e9 des publications",
+    "major_versions": "nombre de versions majeures",
+    "prerelease_share_12m": "part de pr\u00e9-versions sur 12 mois",
+    "commits_12m": "commits du d\u00e9p\u00f4t sur 12 mois",
+    "days_since_last_commit": "jours depuis le dernier commit du d\u00e9p\u00f4t",
+    "issues_opened_12m": "issues ouvertes pendant les 12 mois pr\u00e9c\u00e9dents",
+    "issues_closed_12m": "issues cl\u00f4tur\u00e9es pendant les 12 mois pr\u00e9c\u00e9dents",
+    "prs_merged_12m": "pull requests fusionn\u00e9es pendant les 12 mois pr\u00e9c\u00e9dents",
+    "commits_recent_6m": "commits GitHub pendant les 6 derniers mois",
+    "commits_prior_6m": "commits GitHub pendant les 6 mois pr\u00e9c\u00e9dents",
+    "issues_opened_recent_6m": "issues ouvertes pendant les 6 derniers mois",
+    "issues_opened_prior_6m": "issues ouvertes pendant les 6 mois pr\u00e9c\u00e9dents",
+    "issues_closed_recent_6m": "issues cl\u00f4tur\u00e9es pendant les 6 derniers mois",
+    "issues_closed_prior_6m": "issues cl\u00f4tur\u00e9es pendant les 6 mois pr\u00e9c\u00e9dents",
+    "prs_merged_recent_6m": "pull requests fusionn\u00e9es pendant les 6 derniers mois",
+    "prs_merged_prior_6m": "pull requests fusionn\u00e9es pendant les 6 mois pr\u00e9c\u00e9dents"
+  },
+  "decision_threshold": 0.38,
+  "calibration": {
+    "method": "raw"
+  },
+  "confidence": {
+    "method": "split conformal, Mondrian by activity at as_of; score = 1 - probability of the true class",
+    "alpha": 0.1,
+    "target_coverage": 0.9,
+    "qhat": {
+      "active": 0.6088051497936249,
+      "inactive": 0.4494974613189697
+    },
+    "pooled_qhat": 0.5623185634613037,
+    "n_calibration": {
+      "active": 2356,
+      "inactive": 1667
+    },
+    "calibrated_on": "validation period, early-fit model",
+    "holdout_check": {
+      "target_coverage": 0.9,
+      "all": {
+        "rows": 4077,
+        "coverage": 0.8719646799116998,
+        "share_confident": 0.9531518273240127,
+        "accuracy_when_confident": 0.8741636644364384,
+        "share_both_outcomes_possible": 0.038753985773853326,
+        "share_empty_set": 0.008094186902133923
+      },
+      "active_at_T": {
+        "rows": 2264,
+        "coverage": 0.8679328621908127,
+        "share_confident": 0.9302120141342756,
+        "accuracy_when_confident": 0.8580246913580247,
+        "share_both_outcomes_possible": 0.06978798586572438,
+        "share_empty_set": 0.0
+      },
+      "inactive_at_T": {
+        "rows": 1813,
+        "coverage": 0.8769994484280199,
+        "share_confident": 0.9817981246552675,
+        "accuracy_when_confident": 0.8932584269662921,
+        "share_both_outcomes_possible": 0.0,
+        "share_empty_set": 0.01820187534473249
+      },
+      "true_stop": {
+        "rows": 2000,
+        "coverage": 0.8525,
+        "share_confident": 0.9495,
+        "accuracy_when_confident": 0.8562401263823065,
+        "share_both_outcomes_possible": 0.0395,
+        "share_empty_set": 0.011
+      },
+      "true_continue": {
+        "rows": 2077,
+        "coverage": 0.8907077515647569,
+        "share_confident": 0.9566682715454983,
+        "accuracy_when_confident": 0.8912934071464519,
+        "share_both_outcomes_possible": 0.03803562831006259,
+        "share_empty_set": 0.005296100144439095
+      },
+      "note": "thresholds fitted on the early-fit model's validation predictions and applied to the refit model; coverage is NOT guaranteed under shift"
+    }
+  },
+  "best_params": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "min_child_weight": 5,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "reg_lambda": 5.0
+  },
+  "trained_on_periods": [
+    "early",
+    "train(validation)"
+  ],
+  "validation_macro_f1": 0.8838280421182045,
+  "diagnostic_holdout_macro_f1": 0.8577303078857982,
+  "evaluation_status": "diagnostic_holdout_not_pristine; confirm on a new future outcome window",
+  "versions": {
+    "xgboost": "3.4.1",
+    "scikit-learn": "1.9.1"
+  },
+  "dataset": {
+    "collected_at": "2026-11-27",
+    "input_sha256": {
+      "github_activity_maven.jsonl.gz": "a6e2fd3d1eed1d1b74c2250702af2c58a0ab84c1d9e70186f02acbb5358740b2",
+      "github_issues_maven.jsonl.gz": "1dfb161b4f878c8b320dfe0f94e312d1fc38fd804a58380d32efda7018b7aaf0",
+      "maintenance_status_snapshots_maven.jsonl": "4483df2f501dc3ccd7099d2ffb942bd77bbfb25f312c447ca3ceae79cfe020fb",
+      "maven_collection_meta.json": "54fa414fc084eeb26beaf8a24d51e79778a27669c9a4f6ef00e4393bbb2d73e4",
+      "maven_release_history.jsonl.gz": "b1f2b996e6d98ba443893ad671d7070230ab5e08b532a3d046b1140713b67ac7"
+    }
+  }
+}

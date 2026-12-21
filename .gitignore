@@ -1,0 +1,39 @@
+# --- Secrets (never commit) ---
+.env
+.env.*
+!.env.example
+
+# --- Java / Maven ---
+target/
+*.jar
+*.class
+
+# --- Node / Angular ---
+node_modules/
+dist/
+.angular/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+.venv-ci/
+jenkins/pytest-results.xml
+venv/
+
+# --- IDE ---
+.idea/
+.vscode/
+*.iml
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Logs and archives ---
+*.log
+*.zip
+
+# Locally generated model-operation artifacts (persistent in Docker volumes in Compose)
+ai/ai-prediction-service/data/admin-builds/
+ai/ai-prediction-service/candidates/

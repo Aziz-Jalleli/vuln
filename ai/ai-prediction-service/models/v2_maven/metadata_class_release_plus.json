@@ -1,0 +1,90 @@
+{
+  "ecosystem": "maven",
+  "model_version": "xgb-maven-2026-11-27-v2-release-continuation-class_release_plus",
+  "trained_at": "2026-12-15T12:08:16+00:00",
+  "label_policy_version": "v2-release-continuation",
+  "target": "class",
+  "labels": [
+    "continuing",
+    "stalled",
+    "dormant"
+  ],
+  "profile": "release_plus",
+  "features": [
+    "days_since_last_release",
+    "days_since_last_stable_release",
+    "releases_6m",
+    "releases_12m",
+    "releases_prev_12m",
+    "releases_trend",
+    "releases_total",
+    "age_days",
+    "mean_gap_days",
+    "median_gap_days",
+    "gap_cv",
+    "major_versions",
+    "prerelease_share_12m",
+    "releases_3m",
+    "stable_releases_12m",
+    "max_gap_days",
+    "last_gap_days",
+    "overdue_ratio",
+    "last_gap_ratio",
+    "releases_per_year"
+  ],
+  "feature_labels": {
+    "days_since_last_release": "jours depuis la derni\u00e8re version",
+    "days_since_last_stable_release": "jours depuis la derni\u00e8re version stable",
+    "releases_6m": "versions publi\u00e9es sur 6 mois",
+    "releases_12m": "versions publi\u00e9es sur 12 mois",
+    "releases_prev_12m": "versions publi\u00e9es entre 12 et 24 mois",
+    "releases_trend": "\u00e9volution du rythme de publication (12 mois vs 12 mois pr\u00e9c\u00e9dents)",
+    "releases_total": "nombre total de versions",
+    "age_days": "\u00e2ge du paquet (jours)",
+    "mean_gap_days": "d\u00e9lai moyen entre deux versions (jours)",
+    "median_gap_days": "d\u00e9lai m\u00e9dian entre deux versions (jours)",
+    "gap_cv": "irr\u00e9gularit\u00e9 des publications",
+    "major_versions": "nombre de versions majeures",
+    "prerelease_share_12m": "part de pr\u00e9-versions sur 12 mois",
+    "releases_3m": "versions publi\u00e9es sur 3 mois",
+    "stable_releases_12m": "versions stables publi\u00e9es sur 12 mois",
+    "max_gap_days": "plus long d\u00e9lai entre deux versions (jours)",
+    "last_gap_days": "d\u00e9lai entre les deux derni\u00e8res versions (jours)",
+    "overdue_ratio": "retard actuel par rapport au rythme habituel (jours depuis la derni\u00e8re version stable / d\u00e9lai m\u00e9dian)",
+    "last_gap_ratio": "dernier d\u00e9lai par rapport au d\u00e9lai m\u00e9dian (ralentissement r\u00e9cent)",
+    "releases_per_year": "versions par an depuis la premi\u00e8re version"
+  },
+  "decision_threshold": null,
+  "calibration": null,
+  "confidence": null,
+  "best_params": {
+    "max_depth": 6,
+    "learning_rate": 0.03,
+    "n_estimators": 300,
+    "min_child_weight": 3,
+    "subsample": 0.7,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 10.0
+  },
+  "trained_on_periods": [
+    "early",
+    "train(validation)"
+  ],
+  "validation_macro_f1": 0.7000599723013808,
+  "diagnostic_holdout_macro_f1": 0.7063417623626421,
+  "evaluation_status": "diagnostic_holdout_not_pristine; confirm on a new future outcome window",
+  "versions": {
+    "xgboost": "3.4.1",
+    "scikit-learn": "1.9.1"
+  },
+  "dataset": {
+    "collected_at": "2026-11-27",
+    "input_sha256": {
+      "github_activity_maven.jsonl.gz": "a6e2fd3d1eed1d1b74c2250702af2c58a0ab84c1d9e70186f02acbb5358740b2",
+      "github_issues_maven.jsonl.gz": "1dfb161b4f878c8b320dfe0f94e312d1fc38fd804a58380d32efda7018b7aaf0",
+      "maintenance_status_snapshots_maven.jsonl": "4483df2f501dc3ccd7099d2ffb942bd77bbfb25f312c447ca3ceae79cfe020fb",
+      "maven_collection_meta.json": "54fa414fc084eeb26beaf8a24d51e79778a27669c9a4f6ef00e4393bbb2d73e4",
+      "maven_release_history.jsonl.gz": "b1f2b996e6d98ba443893ad671d7070230ab5e08b532a3d046b1140713b67ac7"
+    }
+  }
+}

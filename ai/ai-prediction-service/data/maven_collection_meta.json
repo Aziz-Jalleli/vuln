@@ -1,0 +1,22 @@
+{
+  "collected_at": "2026-11-27",
+  "retrieved_on": "2026-12-06",
+  "source": "maven-metadata.xml + repository directory listing (+ search index dates when known)",
+  "date_agreement_within_2_days": null,
+  "artifacts": 4081,
+  "dropped_failed_artifacts": [
+    "com.helger:jcodemodel",
+    "com.octo.captcha:jcaptcha",
+    "com.oracle:ojdbc14",
+    "com.sun.jna:jna",
+    "com.sun.xml:jaxb-xjc",
+    "icu4j:icu4j",
+    "net.jcip:jcip-annotations",
+    "net.sf.jacob-project:jacob",
+    "net.sf.scannotation:scannotation",
+    "net.sourceforge.javacsv:javacsv",
+    "org.jgrapht:jgrapht-jdk1.5",
+    "org.mod4j.org.apache.commons:lang",
+    "org.safehaus.jug:jug"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "experiment": "Paired temporal test ablation with identical rows, labels, training recipe and best parameters; compared existing release + 12-month GitHub features against the same set plus recent/prior six-month GitHub counts.",
+  "test_period": {
+    "from": "2025-11-27",
+    "through": "2026-11-27",
+    "rows": 15703
+  },
+  "train_rows": 29542,
+  "baseline_features": 18,
+  "added_features": [
+    "commits_recent_6m",
+    "commits_prior_6m",
+    "issues_opened_recent_6m",
+    "issues_opened_prior_6m",
+    "issues_closed_recent_6m",
+    "issues_closed_prior_6m",
+    "prs_merged_recent_6m",
+    "prs_merged_prior_6m"
+  ],
+  "baseline": {
+    "macro_f1": 0.7404795533312009,
+    "per_class_f1": {
+      "low": 0.8449009537784299,
+      "medium": 0.5880741939499564,
+      "high": 0.788463512265216
+    }
+  },
+  "with_six_month_features": {
+    "macro_f1": 0.7445174294186877,
+    "per_class_f1": {
+      "low": 0.8443496801705757,
+      "medium": 0.5936484121030258,
+      "high": 0.7955541959824615
+    }
+  },
+  "paired_bootstrap_95ci_macro_f1_lift": [
+    0.0016775534268386656,
+    0.006446626612936509
+  ],
+  "interpretation": "Small positive lift on this temporal test; does not reach 0.80 and should be rechecked on a later future holdout."
+}

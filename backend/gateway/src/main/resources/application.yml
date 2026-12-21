@@ -1,0 +1,129 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  cloud:
+    gateway:
+      httpclient:
+        connect-timeout: 10000
+        response-timeout: 190s
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowed-origins:
+              - "${FRONTEND_ORIGIN:http://localhost:5173}"
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowed-headers:
+              - Authorization
+              - Content-Type
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**,/api/admin/**
+          filters:
+            - StripPrefix=1
+        - id: analyse-depot
+          uri: lb://analyse-depot
+          predicates:
+            - Path=/api/v1/scans,/api/v1/scans/**
+          filters:
+            - StripPrefix=1
+        - id: risk-prediction
+          uri: lb://risk-prediction
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=2
+        - id: ai-assistant
+          uri: lb://ai-assistant
+          predicates:
+            - Path=/api/assistant/**
+          filters:
+            - StripPrefix=2
+        - id: veille-vulnerabilites
+          uri: lb://veille-vulnerabilites
+          predicates:
+            - Path=/api/vulnerabilities/**
+          filters:
+            - StripPrefix=2
+        - id: graphe-dependances
+          uri: lb://graphe-dependances
+          predicates:
+            - Path=/api/dependency-graphs/**
+          filters:
+            - StripPrefix=2
+        - id: analyse-depot-projects
+          uri: lb://analyse-depot
+          predicates:
+            - Path=/api/v1/projects,/api/v1/projects/**
+          filters:
+            - StripPrefix=1
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+    register-with-eureka: true
+    fetch-registry: true
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    prefer-ip-address: false
+    instance-id: ${spring.application.name}:${server.port}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info        # `gateway` removed: it listed all your routes publicly
+
+vulnexus:
+  security:
+    jwt-secret: ${JWT_SECRET}
+    # FIRST MATCH WINS. A request that matches no rule is refused (403).
+    rules:
+      # --- public (no token)
+      - { method: POST, path: /api/auth/register,            permission: public }
+      - { method: POST, path: /api/auth/login,               permission: public }
+      - { method: POST, path: /api/auth/google,              permission: public }
+      - { method: POST, path: /api/auth/refresh,             permission: public }
+      - { method: POST, path: /api/auth/logout,              permission: public }
+      - { method: GET,  path: /api/auth/verify-email,        permission: public }
+      - { method: POST, path: /api/auth/verify-email,        permission: public }
+      - { method: POST, path: /api/auth/resend-verification, permission: public }
+      # --- any signed-in user
+      - { method: "*",  path: /api/auth/**,                  permission: authenticated }
+      # --- administration
+      - { method: "*",  path: /api/admin/roles/**,           permission: "role:manage" }
+      - { method: "*",  path: /api/admin/permissions,        permission: "role:manage" }
+      - { method: "*",  path: /api/admin/users/**,           permission: "user:manage" }
+      - { method: POST, path: /api/assistant/v1/knowledge,    permission: "rag:use" }
+      - { method: POST, path: /api/assistant/v1/ask,          permission: "rag:use" }
+      # Admin-only AI collection, dataset construction, candidate training and job status.
+      - { method: "*", path: /api/ai/v2/admin/**, permission: "role:manage" }
+      # --- existing services
+      - { method: POST, path: /api/v1/scans,                 permission: "scan:create" }
+      - { method: GET,  path: /api/v1/scans/**,              permission: "scan:read" }
+      - { method: DELETE, path: /api/v1/scans/**,            permission: "scan:read" }
+      - { method: "*",  path: /api/vulnerabilities/**,       permission: "vuln:read" }
+      - { method: "*",  path: /api/dependency-graphs/**,     permission: "graph:read" }
+      - { method: "*",  path: /api/ai/**,                    permission: "ai:use" }
+      - { method:  POST , path: /api/v1/projects,    permission: project:create }
+      - { method:  GET ,  path: /api/v1/projects/**, permission: project:read }
+      - { method:  GET ,  path: /api/v1/projects,    permission: project:read }
+      - { method:  PUT ,  path: /api/v1/projects/**, permission: project:read }
+      - { method:  DELETE , path: /api/v1/projects/**, permission: project:read }

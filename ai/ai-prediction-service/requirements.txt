@@ -1,0 +1,7 @@
+# Exécution du service (versions testées)
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.13.5
+xgboost==3.4.1
+numpy==2.5.3
+httpx==0.29.0

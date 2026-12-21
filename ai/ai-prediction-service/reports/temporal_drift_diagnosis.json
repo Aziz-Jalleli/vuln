@@ -1,0 +1,1127 @@
+{
+  "method": "Read-only feature and label distribution comparison; no fitting or tuning performed.",
+  "temporal_split": {
+    "train_cutoff": "2024-11-27",
+    "test_cutoff": "2025-11-27"
+  },
+  "rows": {
+    "train": 9004,
+    "test": 9348,
+    "unique_train_packages": 9004,
+    "unique_test_packages": 9348,
+    "packages_in_both_splits": 9004
+  },
+  "label_distribution": {
+    "train": {
+      "low": {
+        "count": 4203,
+        "share": 0.4667925366503776
+      },
+      "medium": {
+        "count": 2140,
+        "share": 0.23767214571301643
+      },
+      "high": {
+        "count": 2661,
+        "share": 0.29553531763660595
+      }
+    },
+    "test": {
+      "low": {
+        "count": 4412,
+        "share": 0.4719726144629867
+      },
+      "medium": {
+        "count": 2266,
+        "share": 0.2424047924689773
+      },
+      "high": {
+        "count": 2670,
+        "share": 0.28562259306803595
+      }
+    }
+  },
+  "macro_f1_context": {
+    "training_oof": 0.7938623924240784,
+    "held_out_test": 0.7430700027594762,
+    "test_minus_oof": -0.0507923896646022,
+    "per_class_f1_oof": {
+      "low": 0.8800300864986838,
+      "medium": 0.6705962366810247,
+      "high": 0.8309608540925267
+    },
+    "per_class_f1_test": {
+      "low": 0.8455882352941176,
+      "medium": 0.5917521274274493,
+      "high": 0.7918696455568621
+    }
+  },
+  "year_to_year_label_transition_for_same_packages": {
+    "n_shared_packages": 9004,
+    "train_label_rows_test_label_columns_low_medium_high": [
+      [
+        3457,
+        597,
+        149
+      ],
+      [
+        485,
+        1221,
+        434
+      ],
+      [
+        164,
+        422,
+        2075
+      ]
+    ],
+    "same_label_rate": 0.75,
+    "warning": "These are different future outcome windows one year apart; transitions measure target volatility, not label coding errors."
+  },
+  "test_performance_by_package_cohort": {
+    "packages_also_present_in_train": {
+      "n": 9004,
+      "macro_f1": 0.7416626271186623,
+      "per_class_f1": {
+        "low": 0.8361417009420193,
+        "medium": 0.5947136563876652,
+        "high": 0.7941325240263025
+      },
+      "per_class_support": {
+        "low": 4106,
+        "medium": 2240,
+        "high": 2658
+      }
+    },
+    "packages_new_since_train_cutoff": {
+      "n": 344,
+      "macro_f1": 0.4735865127817049,
+      "per_class_f1": {
+        "low": 0.9598715890850722,
+        "medium": 0.27906976744186046,
+        "high": 0.18181818181818182
+      },
+      "per_class_support": {
+        "low": 306,
+        "medium": 26,
+        "high": 12
+      }
+    }
+  },
+  "overall_feature_drift": {
+    "days_since_last_release": {
+      "train_mean": 725.505240571779,
+      "test_mean": 844.337938684598,
+      "train_median": 246.0706392824074,
+      "test_median": 324.1639066782407,
+      "train_p90": 2407.0623414907404,
+      "test_p90": 2702.42067025463,
+      "standardized_mean_difference_test_minus_train": 0.1142802117611217,
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "missing_rate_change_test_minus_train": 0.0,
+      "population_stability_index": 0.023009903637839415
+    },
+    "days_since_last_stable_release": {
+      "train_mean": 743.8606121488067,
+      "test_mean": 865.456492575176,
+      "train_median": 273.6318609027778,
+      "test_median": 351.2072100578704,
+      "train_p90": 2426.182392270833,
+      "test_p90": 2731.5125346898153,
+      "standardized_mean_difference_test_minus_train": 0.11658877800961824,
+      "train_missing_rate": 0.007219013771657041,
+      "test_missing_rate": 0.006739409499358151,
+      "missing_rate_change_test_minus_train": -0.00047960427229888983,
+      "population_stability_index": 0.019087255598447213
+    },
+    "releases_6m": {
+      "train_mean": 16.41848067525544,
+      "test_mean": 17.213842533162175,
+      "train_median": 0.0,
+      "test_median": 0.0,
+      "train_p90": 32.69999999999982,
+      "test_p90": 33.0,
+      "standardized_mean_difference_test_minus_train": 0.012930399987442514,
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "missing_rate_change_test_minus_train": 0.0,
+      "population_stability_index": 0.00781220641457999
+    },
+    "releases_12m": {
+      "train_mean": 31.48322967569969,
+      "test_mean": 34.266260162601625,
+      "train_median": 1.0,
+      "test_median": 1.0,
+      "train_p90": 60.0,
+      "test_p90": 66.0,
+      "standardized_mean_difference_test_minus_train": 0.024229378282312055,
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "missing_rate_change_test_minus_train": 0.0,
+      "population_stability_index": 0.005188329028065005
+    },
+    "releases_prev_12m": {
+      "train_mean": 25.845624167036874,
+      "test_mean": 30.32466837826273,
+      "train_median": 2.0,
+      "test_median": 1.0,
+      "train_p90": 54.0,
+      "test_p90": 56.0,
+      "standardized_mean_difference_test_minus_train": 0.04499792864380414,
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "missing_rate_change_test_minus_train": 0.0,
+      "population_stability_index": 0.012860172813815284
+    },
+    "releases_trend": {
+      "train_mean": 5.6376055086628165,
+      "test_mean": 3.941591784338896,
+      "train_median": 0.0,
+      "test_median": 0.0,
+      "train_p90": 14.0,
+      "test_p90": 11.0,
+      "standardized_mean_difference_test_minus_train": -0.021832327435974717,
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "missing_rate_change_test_minus_train": 0.0,
+      "population_stability_index": 0.015928879805962103
+    },
+    "releases_total": {
+      "train_mean": 136.2242336739227,
+      "test_mean": 165.4775353016688,
+      "train_median": 30.0,
+      "test_median": 33.0,
+      "train_p90": 289.0,
+      "test_p90": 361.0,
+      "standardized_mean_difference_test_minus_train": 0.06834506769315413,
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "missing_rate_change_test_minus_train": 0.0,
+      "population_stability_index": 0.0034091941337921197
+    },
+    "age_days": {
+      "train_mean": 2466.9084845714265,
+      "test_mean": 2734.8372538806393,
+      "train_median": 2552.2225541493053,
+      "test_median": 2838.312916099537,
+      "train_p90": 4071.7708704560187,
+      "test_p90": 4405.586564454862,
+      "standardized_mean_difference_test_minus_train": 0.2086617844718851,
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "missing_rate_change_test_minus_train": 0.0,
+      "population_stability_index": 0.05328314739754064
+    },
+    "mean_gap_days": {
+      "train_mean": 106.65364962282011,
+      "test_mean": 107.65701665281227,
+      "train_median": 44.56825256428755,
+      "test_median": 44.77851458647001,
+      "train_p90": 261.9678402028936,
+      "test_p90": 268.7443683136574,
+      "standardized_mean_difference_test_minus_train": 0.005171343620084037,
+      "train_missing_rate": 0.015992892047978675,
+      "test_missing_rate": 0.01433461703038083,
+      "missing_rate_change_test_minus_train": -0.001658275017597844,
+      "population_stability_index": 0.0012517388938100003
+    },
+    "median_gap_days": {
+      "train_mean": 60.93010073477018,
+      "test_mean": 60.8576390693265,
+      "train_median": 12.184723399884259,
+      "test_median": 12.004742728587964,
+      "train_p90": 143.61273890740753,
+      "test_p90": 142.0391077592593,
+      "standardized_mean_difference_test_minus_train": -0.0004039362986815753,
+      "train_missing_rate": 0.015992892047978675,
+      "test_missing_rate": 0.01433461703038083,
+      "missing_rate_change_test_minus_train": -0.001658275017597844,
+      "population_stability_index": 0.0006777851070416251
+    },
+    "gap_cv": {
+      "train_mean": 1.7282022162275281,
+      "test_mean": 1.77329594313911,
+      "train_median": 1.5073126093640123,
+      "test_median": 1.5308721815040012,
+      "train_p90": 2.6935329473232974,
+      "test_p90": 2.7700207980139813,
+      "standardized_mean_difference_test_minus_train": 0.035587207576529646,
+      "train_missing_rate": 0.040870724122612175,
+      "test_missing_rate": 0.03615746683782627,
+      "missing_rate_change_test_minus_train": -0.004713257284785902,
+      "population_stability_index": 0.002326406378692784
+    },
+    "major_versions": {
+      "train_mean": 3.507996446023989,
+      "test_mean": 3.6676294394522895,
+      "train_median": 2.0,
+      "test_median": 2.0,
+      "train_p90": 7.0,
+      "test_p90": 7.0,
+      "standardized_mean_difference_test_minus_train": 0.03761231456291553,
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "missing_rate_change_test_minus_train": 0.0,
+      "population_stability_index": 0.0017614169247757426
+    },
+    "prerelease_share_12m": {
+      "train_mean": 0.24732408893420801,
+      "test_mean": 0.24042954501719455,
+      "train_median": 0.0,
+      "test_median": 0.0,
+      "train_p90": 0.9166666666666666,
+      "test_p90": 0.9170172026721803,
+      "standardized_mean_difference_test_minus_train": -0.019024935551824038,
+      "train_missing_rate": 0.44724566859173703,
+      "test_missing_rate": 0.48031664527171586,
+      "missing_rate_change_test_minus_train": 0.033070976679978825,
+      "population_stability_index": 0.004607823503015186
+    },
+    "commits_12m": {
+      "train_mean": 507.14604620168814,
+      "test_mean": 482.24475823705603,
+      "train_median": 21.0,
+      "test_median": 16.0,
+      "train_p90": 2020.0,
+      "test_p90": 2027.0,
+      "standardized_mean_difference_test_minus_train": -0.020603840725996254,
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "missing_rate_change_test_minus_train": 0.0,
+      "population_stability_index": 0.005728135560430332
+    },
+    "days_since_last_commit": {
+      "train_mean": 492.7914659016928,
+      "test_mean": 559.7943667696852,
+      "train_median": 41.17907407407408,
+      "test_median": 41.31923611111111,
+      "train_p90": 1808.48713888889,
+      "test_p90": 2064.9287916666667,
+      "standardized_mean_difference_test_minus_train": 0.07480981250698975,
+      "train_missing_rate": 0.004886717014660151,
+      "test_missing_rate": 0.0024604193410355155,
+      "missing_rate_change_test_minus_train": -0.0024262976736246357,
+      "population_stability_index": 0.04928873199359292
+    },
+    "issues_opened_12m": {
+      "train_mean": 136.38160817414482,
+      "test_mean": 117.09927257167308,
+      "train_median": 6.0,
+      "test_median": 4.0,
+      "train_p90": 378.0,
+      "test_p90": 311.0,
+      "standardized_mean_difference_test_minus_train": -0.0553558764945206,
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "missing_rate_change_test_minus_train": 0.0,
+      "population_stability_index": 0.0036792817631504547
+    },
+    "issues_closed_12m": {
+      "train_mean": 137.43758329631274,
+      "test_mean": 115.35911424903723,
+      "train_median": 4.0,
+      "test_median": 3.0,
+      "train_p90": 322.09999999999945,
+      "test_p90": 288.0,
+      "standardized_mean_difference_test_minus_train": -0.06399080667590647,
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "missing_rate_change_test_minus_train": 0.0,
+      "population_stability_index": 0.04526084860461248
+    },
+    "prs_merged_12m": {
+      "train_mean": 307.71479342514436,
+      "test_mean": 300.3804022250749,
+      "train_median": 5.0,
+      "test_median": 5.0,
+      "train_p90": 876.0,
+      "test_p90": 913.0,
+      "standardized_mean_difference_test_minus_train": -0.009921016373237447,
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "missing_rate_change_test_minus_train": 0.0,
+      "population_stability_index": 0.0038723835404598193
+    },
+    "release_pr_follow_rate_12m": {
+      "train_mean": 0.4548567894126283,
+      "test_mean": 0.4435203041243306,
+      "train_median": 0.0,
+      "test_median": 0.0,
+      "train_p90": 1.0,
+      "test_p90": 1.0,
+      "standardized_mean_difference_test_minus_train": -0.02329042235046617,
+      "train_missing_rate": 0.0007774322523322968,
+      "test_missing_rate": 0.0007488232777064613,
+      "missing_rate_change_test_minus_train": -2.8608974625835503e-05,
+      "population_stability_index": 1.0712463217585087e-06
+    }
+  },
+  "class_conditional_feature_drift": {
+    "low": {
+      "train_rows": 4203,
+      "test_rows": 4412,
+      "features": {
+        "days_since_last_release": {
+          "train_mean": 123.10790484703662,
+          "test_mean": 158.24970544434527,
+          "train_median": 25.96716128472222,
+          "test_median": 24.43250660300926,
+          "train_p90": 353.4761154513894,
+          "test_p90": 443.3288872210648,
+          "standardized_mean_difference_test_minus_train": 0.11051107372436568,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.011911154367403958
+        },
+        "days_since_last_stable_release": {
+          "train_mean": 139.69065628718107,
+          "test_mean": 178.10934231835606,
+          "train_median": 33.07534594907408,
+          "test_median": 38.619551226851854,
+          "train_p90": 385.2290328958333,
+          "test_p90": 487.41040818749997,
+          "standardized_mean_difference_test_minus_train": 0.11617337636559469,
+          "train_missing_rate": 0.013323816321674994,
+          "test_missing_rate": 0.011786038077969175,
+          "missing_rate_change_test_minus_train": -0.0015377782437058195,
+          "population_stability_index": 0.01738919251965435
+        },
+        "releases_6m": {
+          "train_mean": 34.61812990720914,
+          "test_mean": 36.177697189483226,
+          "train_median": 6.0,
+          "test_median": 5.0,
+          "train_p90": 115.0,
+          "test_p90": 95.0,
+          "standardized_mean_difference_test_minus_train": 0.018146897547336324,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.01175654939737019
+        },
+        "releases_12m": {
+          "train_mean": 66.16012372115156,
+          "test_mean": 71.50974614687216,
+          "train_median": 12.0,
+          "test_median": 10.0,
+          "train_p90": 219.0,
+          "test_p90": 202.0,
+          "standardized_mean_difference_test_minus_train": 0.03348937556863274,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.016166764355609164
+        },
+        "releases_prev_12m": {
+          "train_mean": 50.73780632881275,
+          "test_mean": 61.13757932910245,
+          "train_median": 9.0,
+          "test_median": 10.0,
+          "train_p90": 138.0,
+          "test_p90": 212.0,
+          "standardized_mean_difference_test_minus_train": 0.0753758776214587,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.0021567602536974
+        },
+        "releases_trend": {
+          "train_mean": 15.422317392338806,
+          "test_mean": 10.372166817769719,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 55.0,
+          "test_p90": 47.0,
+          "standardized_mean_difference_test_minus_train": -0.04571815304062889,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.01788802869492168
+        },
+        "releases_total": {
+          "train_mean": 241.98786581013562,
+          "test_mean": 296.4263372620127,
+          "train_median": 74.0,
+          "test_median": 83.0,
+          "train_p90": 698.8000000000002,
+          "test_p90": 897.1000000000008,
+          "standardized_mean_difference_test_minus_train": 0.0937330422889039,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.008489246628191973
+        },
+        "age_days": {
+          "train_mean": 1901.1023925703175,
+          "test_mean": 2151.875461065555,
+          "train_median": 1756.3075047569446,
+          "test_median": 2023.2592716319446,
+          "train_p90": 3530.12037462037,
+          "test_p90": 3955.8808389270835,
+          "standardized_mean_difference_test_minus_train": 0.20298125351699492,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.03423929795255653
+        },
+        "mean_gap_days": {
+          "train_mean": 43.05966583851617,
+          "test_mean": 45.39283937775703,
+          "train_median": 19.827954568236716,
+          "test_median": 19.833560530555555,
+          "train_p90": 104.34005181172998,
+          "test_p90": 109.61664431250003,
+          "standardized_mean_difference_test_minus_train": 0.029352656900320725,
+          "train_missing_rate": 0.004758505829169641,
+          "test_missing_rate": 0.0029465095194922937,
+          "missing_rate_change_test_minus_train": -0.0018119963096773469,
+          "population_stability_index": 0.010123343666631762
+        },
+        "median_gap_days": {
+          "train_mean": 20.374585080957647,
+          "test_mean": 21.487532232004536,
+          "train_median": 6.872170821759259,
+          "test_median": 6.657620625,
+          "train_p90": 40.769525164351855,
+          "test_p90": 42.90401725000001,
+          "standardized_mean_difference_test_minus_train": 0.018033700357367757,
+          "train_missing_rate": 0.004758505829169641,
+          "test_missing_rate": 0.0029465095194922937,
+          "missing_rate_change_test_minus_train": -0.0018119963096773469,
+          "population_stability_index": 0.00391730842057781
+        },
+        "gap_cv": {
+          "train_mean": 1.831629312008363,
+          "test_mean": 1.880034666561056,
+          "train_median": 1.510223074076965,
+          "test_median": 1.5483893053525897,
+          "train_p90": 2.8972950423367902,
+          "test_p90": 2.937879025785995,
+          "standardized_mean_difference_test_minus_train": 0.030283743238014103,
+          "train_missing_rate": 0.013323816321674994,
+          "test_missing_rate": 0.006119673617407072,
+          "missing_rate_change_test_minus_train": -0.007204142704267923,
+          "population_stability_index": 0.00837594354695164
+        },
+        "major_versions": {
+          "train_mean": 4.188674756126576,
+          "test_mean": 4.432910244786945,
+          "train_median": 3.0,
+          "test_median": 3.0,
+          "train_p90": 9.0,
+          "test_p90": 9.0,
+          "standardized_mean_difference_test_minus_train": 0.044721749893364075,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.0038328392841939026
+        },
+        "prerelease_share_12m": {
+          "train_mean": 0.2990735802062936,
+          "test_mean": 0.2824302149009739,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 0.9411764705882352,
+          "test_p90": 0.9375,
+          "standardized_mean_difference_test_minus_train": -0.04402735241740202,
+          "train_missing_rate": 0.09659766833214371,
+          "test_missing_rate": 0.12375339981867634,
+          "missing_rate_change_test_minus_train": 0.027155731486532622,
+          "population_stability_index": 0.011459777303727308
+        },
+        "commits_12m": {
+          "train_mean": 800.4541993813942,
+          "test_mean": 752.3191296464189,
+          "train_median": 196.0,
+          "test_median": 169.0,
+          "train_p90": 2481.0,
+          "test_p90": 2258.0,
+          "standardized_mean_difference_test_minus_train": -0.03210404872172339,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.03445087838750752
+        },
+        "days_since_last_commit": {
+          "train_mean": 52.536216242052376,
+          "test_mean": 70.18684507241242,
+          "train_median": 3.2881944444444446,
+          "test_median": 2.611597222222222,
+          "train_p90": 107.15412499999994,
+          "test_p90": 177.20538194444444,
+          "standardized_mean_difference_test_minus_train": 0.08691297612839334,
+          "train_missing_rate": 0.009041161075422317,
+          "test_missing_rate": 0.004759746146872167,
+          "missing_rate_change_test_minus_train": -0.00428141492855015,
+          "population_stability_index": 0.028022628927562247
+        },
+        "issues_opened_12m": {
+          "train_mean": 255.61075422317393,
+          "test_mean": 216.67996373526745,
+          "train_median": 67.0,
+          "test_median": 40.0,
+          "train_p90": 720.0,
+          "test_p90": 658.0,
+          "standardized_mean_difference_test_minus_train": -0.08309495368955863,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.037745959329182954
+        },
+        "issues_closed_12m": {
+          "train_mean": 249.32453009754937,
+          "test_mean": 210.9748413417951,
+          "train_median": 51.0,
+          "test_median": 40.0,
+          "train_p90": 624.0,
+          "test_p90": 712.0,
+          "standardized_mean_difference_test_minus_train": -0.08271738286259005,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.018731570211900115
+        },
+        "prs_merged_12m": {
+          "train_mean": 463.65905305734,
+          "test_mean": 440.9845874886673,
+          "train_median": 103.0,
+          "test_median": 78.0,
+          "train_p90": 1545.0,
+          "test_p90": 1259.0,
+          "standardized_mean_difference_test_minus_train": -0.026032373959410982,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.004528455643721181
+        },
+        "release_pr_follow_rate_12m": {
+          "train_mean": 0.7992708325997335,
+          "test_mean": 0.7880038989767805,
+          "train_median": 1.0,
+          "test_median": 1.0,
+          "train_p90": 1.0,
+          "test_p90": 1.0,
+          "standardized_mean_difference_test_minus_train": -0.029377674187014435,
+          "train_missing_rate": 0.0014275517487508922,
+          "test_missing_rate": 0.0013599274705349048,
+          "missing_rate_change_test_minus_train": -6.762427821598743e-05,
+          "population_stability_index": 0.0021816325544066918
+        }
+      }
+    },
+    "medium": {
+      "train_rows": 2140,
+      "test_rows": 2266,
+      "features": {
+        "days_since_last_release": {
+          "train_mean": 773.3991959154552,
+          "test_mean": 958.1697331654584,
+          "train_median": 386.0250148206019,
+          "test_median": 736.9575752835649,
+          "train_p90": 2259.1994249976856,
+          "test_p90": 2574.5196873726854,
+          "standardized_mean_difference_test_minus_train": 0.20474069808335404,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.18566972459633335
+        },
+        "days_since_last_stable_release": {
+          "train_mean": 794.8849836925905,
+          "test_mean": 971.0684560094294,
+          "train_median": 407.17725243055554,
+          "test_median": 737.0122653472223,
+          "train_p90": 2317.898700071762,
+          "test_p90": 2573.8341348310187,
+          "standardized_mean_difference_test_minus_train": 0.19316646037636478,
+          "train_missing_rate": 0.002336448598130841,
+          "test_missing_rate": 0.003089143865842895,
+          "missing_rate_change_test_minus_train": 0.0007526952677120542,
+          "population_stability_index": 0.16231877051463336
+        },
+        "releases_6m": {
+          "train_mean": 0.9322429906542056,
+          "test_mean": 0.49029126213592233,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 2.0,
+          "test_p90": 1.0,
+          "standardized_mean_difference_test_minus_train": -0.07494536663241426,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.027854128791906275
+        },
+        "releases_12m": {
+          "train_mean": 2.1378504672897196,
+          "test_mean": 1.8481906443071492,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 4.0,
+          "test_p90": 3.0,
+          "standardized_mean_difference_test_minus_train": -0.018381029409419186,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.03785028446314227
+        },
+        "releases_prev_12m": {
+          "train_mean": 8.221495327102804,
+          "test_mean": 4.1879964695498675,
+          "train_median": 1.0,
+          "test_median": 0.0,
+          "train_p90": 12.100000000000136,
+          "test_p90": 5.0,
+          "standardized_mean_difference_test_minus_train": -0.12961521429284376,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.24754724866110087
+        },
+        "releases_trend": {
+          "train_mean": -6.083644859813084,
+          "test_mean": -2.3398058252427183,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 1.0,
+          "test_p90": 1.0,
+          "standardized_mean_difference_test_minus_train": 0.12647796444099027,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.19754328848542707
+        },
+        "releases_total": {
+          "train_mean": 71.35934579439252,
+          "test_mean": 56.57325684024713,
+          "train_median": 22.0,
+          "test_median": 21.0,
+          "train_p90": 112.0,
+          "test_p90": 113.0,
+          "standardized_mean_difference_test_minus_train": -0.0814827023874641,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.008292446492241468
+        },
+        "age_days": {
+          "train_mean": 2636.0809708620145,
+          "test_mean": 2981.338257426898,
+          "train_median": 2746.363552505787,
+          "test_median": 3114.594491678241,
+          "train_p90": 4082.6778693090273,
+          "test_p90": 4369.703533362269,
+          "standardized_mean_difference_test_minus_train": 0.30969222309682504,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.10482294201886672
+        },
+        "mean_gap_days": {
+          "train_mean": 124.9702680681839,
+          "test_mean": 161.88896567269907,
+          "train_median": 78.29724900889376,
+          "test_median": 85.57021926826133,
+          "train_p90": 293.0795296568931,
+          "test_p90": 388.23050472337974,
+          "standardized_mean_difference_test_minus_train": 0.16948136707080325,
+          "train_missing_rate": 0.014485981308411215,
+          "test_missing_rate": 0.01500441306266549,
+          "missing_rate_change_test_minus_train": 0.0005184317542542751,
+          "population_stability_index": 0.028682000750161443
+        },
+        "median_gap_days": {
+          "train_mean": 65.4008145019773,
+          "test_mean": 96.46745516429793,
+          "train_median": 17.990328958333333,
+          "test_median": 20.9529421875,
+          "train_p90": 173.23011366898163,
+          "test_p90": 245.8446819467594,
+          "standardized_mean_difference_test_minus_train": 0.15055653174058234,
+          "train_missing_rate": 0.014485981308411215,
+          "test_missing_rate": 0.01500441306266549,
+          "missing_rate_change_test_minus_train": 0.0005184317542542751,
+          "population_stability_index": 0.013143671297643593
+        },
+        "gap_cv": {
+          "train_mean": 1.7370534268127518,
+          "test_mean": 1.7185436947220718,
+          "train_median": 1.5623801573496054,
+          "test_median": 1.5182713013942215,
+          "train_p90": 2.8708135737755356,
+          "test_p90": 2.8112040430707865,
+          "standardized_mean_difference_test_minus_train": -0.019500984247631532,
+          "train_missing_rate": 0.026168224299065422,
+          "test_missing_rate": 0.029567519858781994,
+          "missing_rate_change_test_minus_train": 0.003399295559716572,
+          "population_stability_index": 0.004667719445134823
+        },
+        "major_versions": {
+          "train_mean": 3.174766355140187,
+          "test_mean": 3.2135922330097086,
+          "train_median": 2.0,
+          "test_median": 2.0,
+          "train_p90": 6.0,
+          "test_p90": 6.0,
+          "standardized_mean_difference_test_minus_train": 0.01377708085652904,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.005221439410682349
+        },
+        "prerelease_share_12m": {
+          "train_mean": 0.10477451340753836,
+          "test_mean": 0.0747133352604259,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 0.5,
+          "test_p90": 0.1666666666666666,
+          "standardized_mean_difference_test_minus_train": -0.12075072112204259,
+          "train_missing_rate": 0.6093457943925233,
+          "test_missing_rate": 0.6734333627537511,
+          "missing_rate_change_test_minus_train": 0.06408756836122775,
+          "population_stability_index": 0.006408947792057694
+        },
+        "commits_12m": {
+          "train_mean": 559.335046728972,
+          "test_mean": 522.7316857899382,
+          "train_median": 17.0,
+          "test_median": 15.0,
+          "train_p90": 2881.0,
+          "test_p90": 2258.0,
+          "standardized_mean_difference_test_minus_train": -0.0328932768878797,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.01717445793099116
+        },
+        "days_since_last_commit": {
+          "train_mean": 280.08038065542735,
+          "test_mean": 311.2600416646218,
+          "train_median": 51.432800925925925,
+          "test_median": 50.30163194444445,
+          "train_p90": 974.744782407408,
+          "test_p90": 979.6593125000003,
+          "standardized_mean_difference_test_minus_train": 0.05891456170386385,
+          "train_missing_rate": 0.0014018691588785046,
+          "test_missing_rate": 0.00088261253309797,
+          "missing_rate_change_test_minus_train": -0.0005192566257805345,
+          "population_stability_index": 0.2261105366041221
+        },
+        "issues_opened_12m": {
+          "train_mean": 70.99392523364486,
+          "test_mean": 60.406001765225064,
+          "train_median": 7.0,
+          "test_median": 6.0,
+          "train_p90": 197.0,
+          "test_p90": 149.0,
+          "standardized_mean_difference_test_minus_train": -0.06132332075794339,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.19637176637591147
+        },
+        "issues_closed_12m": {
+          "train_mean": 88.07523364485981,
+          "test_mean": 59.87555163283319,
+          "train_median": 4.0,
+          "test_median": 3.0,
+          "train_p90": 263.0,
+          "test_p90": 187.0,
+          "standardized_mean_difference_test_minus_train": -0.15749785780006026,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.3186417038459535
+        },
+        "prs_merged_12m": {
+          "train_mean": 383.5556074766355,
+          "test_mean": 379.9015887025596,
+          "train_median": 4.0,
+          "test_median": 4.0,
+          "train_p90": 2527.0,
+          "test_p90": 2079.0,
+          "standardized_mean_difference_test_minus_train": -0.004592473253516065,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.052514813998978796
+        },
+        "release_pr_follow_rate_12m": {
+          "train_mean": 0.2606626181021101,
+          "test_mean": 0.23457118243336084,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 1.0,
+          "test_p90": 1.0,
+          "standardized_mean_difference_test_minus_train": -0.061788962046491265,
+          "train_missing_rate": 0.00046728971962616824,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": -0.00046728971962616824,
+          "population_stability_index": 0.0028734052165466937
+        }
+      }
+    },
+    "high": {
+      "train_rows": 2661,
+      "test_rows": 2670,
+      "features": {
+        "days_since_last_release": {
+          "train_mean": 1638.4638792849044,
+          "test_mean": 1881.4459681836113,
+          "train_median": 1479.619179236111,
+          "test_median": 1755.109039178241,
+          "train_p90": 3170.904642476852,
+          "test_p90": 3528.3769557280098,
+          "standardized_mean_difference_test_minus_train": 0.21701778197053748,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.03616619227660506
+        },
+        "days_since_last_stable_release": {
+          "train_mean": 1645.838697851548,
+          "test_mean": 1900.0611998976656,
+          "train_median": 1491.1123273842593,
+          "test_median": 1774.0604105497687,
+          "train_p90": 3184.229606351852,
+          "test_p90": 3530.704335196759,
+          "standardized_mean_difference_test_minus_train": 0.2275677180349761,
+          "train_missing_rate": 0.001503194287861706,
+          "test_missing_rate": 0.00149812734082397,
+          "missing_rate_change_test_minus_train": -5.066947037735961e-06,
+          "population_stability_index": 0.04456742890813981
+        },
+        "releases_6m": {
+          "train_mean": 0.12664411875234874,
+          "test_mean": 0.07041198501872659,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 0.0,
+          "test_p90": 0.0,
+          "standardized_mean_difference_test_minus_train": -0.10032854262066938,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.0
+        },
+        "releases_12m": {
+          "train_mean": 0.3115370161593386,
+          "test_mean": 0.23670411985018727,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 1.0,
+          "test_p90": 0.0,
+          "standardized_mean_difference_test_minus_train": -0.05157653820899753,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.0
+        },
+        "releases_prev_12m": {
+          "train_mean": 0.7023675310033822,
+          "test_mean": 1.5902621722846442,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 2.0,
+          "test_p90": 1.0,
+          "standardized_mean_difference_test_minus_train": 0.07705422536433461,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.0
+        },
+        "releases_trend": {
+          "train_mean": -0.3908305148440436,
+          "test_mean": -1.353558052434457,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 0.0,
+          "test_p90": 0.0,
+          "standardized_mean_difference_test_minus_train": -0.0875842501514627,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.001521298735600923
+        },
+        "releases_total": {
+          "train_mean": 21.337467117624954,
+          "test_mean": 41.519101123595505,
+          "train_median": 11.0,
+          "test_median": 13.0,
+          "train_p90": 49.0,
+          "test_p90": 59.0,
+          "standardized_mean_difference_test_minus_train": 0.1676999709142481,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.01497930924471529
+        },
+        "age_days": {
+          "train_mean": 3224.5386551910437,
+          "test_mean": 3488.94068304331,
+          "train_median": 3382.2704939236114,
+          "test_median": 3677.415418987269,
+          "train_p90": 4365.627759386574,
+          "test_p90": 4705.328120015046,
+          "standardized_mean_difference_test_minus_train": 0.2591601335615087,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.1182806021006685
+        },
+        "mean_gap_days": {
+          "train_mean": 195.19877651864223,
+          "test_mean": 166.83409974246797,
+          "train_median": 110.30551048132038,
+          "test_median": 96.10392689725784,
+          "train_p90": 448.6180975222801,
+          "test_p90": 376.7194143101855,
+          "standardized_mean_difference_test_minus_train": -0.10914274538336279,
+          "train_missing_rate": 0.03494926719278467,
+          "test_missing_rate": 0.03258426966292135,
+          "missing_rate_change_test_minus_train": -0.0023649975298633205,
+          "population_stability_index": 0.014052096816646506
+        },
+        "median_gap_days": {
+          "train_mean": 123.31911422575844,
+          "test_mean": 97.13638101799202,
+          "train_median": 27.99573868634259,
+          "test_median": 21.721591284722223,
+          "train_p90": 321.77460536574085,
+          "test_p90": 249.56438300925976,
+          "standardized_mean_difference_test_minus_train": -0.10312105960184512,
+          "train_missing_rate": 0.03494926719278467,
+          "test_missing_rate": 0.03258426966292135,
+          "missing_rate_change_test_minus_train": -0.0023649975298633205,
+          "population_stability_index": 0.010533398566100213
+        },
+        "gap_cv": {
+          "train_mean": 1.5421905367835662,
+          "test_mean": 1.6299945796040038,
+          "train_median": 1.4593432066797714,
+          "test_median": 1.5113742469780271,
+          "train_p90": 2.3936997804818434,
+          "test_p90": 2.5558589305522332,
+          "standardized_mean_difference_test_minus_train": 0.12358377925856245,
+          "train_missing_rate": 0.09620443442314919,
+          "test_missing_rate": 0.09138576779026217,
+          "missing_rate_change_test_minus_train": -0.00481866663288702,
+          "population_stability_index": 0.013915521318413079
+        },
+        "major_versions": {
+          "train_mean": 2.7008643367155205,
+          "test_mean": 2.7883895131086143,
+          "train_median": 2.0,
+          "test_median": 2.0,
+          "train_p90": 5.0,
+          "test_p90": 5.0,
+          "standardized_mean_difference_test_minus_train": 0.03709861716585756,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.0013635635783285454
+        },
+        "prerelease_share_12m": {
+          "train_mean": 0.02255265515568183,
+          "test_mean": 0.08271289997480474,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 0.0,
+          "test_p90": 0.32500000000000046,
+          "standardized_mean_difference_test_minus_train": 0.3089143120104929,
+          "train_missing_rate": 0.8707252912438933,
+          "test_missing_rate": 0.9056179775280899,
+          "missing_rate_change_test_minus_train": 0.03489268628419662,
+          "population_stability_index": 0.0013709679113870787
+        },
+        "commits_12m": {
+          "train_mean": 1.900413378429162,
+          "test_mean": 1.60374531835206,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 4.0,
+          "test_p90": 3.0,
+          "standardized_mean_difference_test_minus_train": -0.020991767827276395,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.008636205625722905
+        },
+        "days_since_last_commit": {
+          "train_mean": 1353.6743492740295,
+          "test_mean": 1575.730074563913,
+          "train_median": 1163.5635763888888,
+          "test_median": 1384.1659143518518,
+          "train_p90": 2899.590322916667,
+          "test_p90": 3234.755574074074,
+          "standardized_mean_difference_test_minus_train": 0.20442169748367242,
+          "train_missing_rate": 0.0011273957158962795,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": -0.0011273957158962795,
+          "population_stability_index": 0.04384136246856543
+        },
+        "issues_opened_12m": {
+          "train_mean": 0.646749342352499,
+          "test_mean": 0.6636704119850187,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 2.0,
+          "test_p90": 2.0,
+          "standardized_mean_difference_test_minus_train": 0.006747622686855616,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.0006655843150560899
+        },
+        "issues_closed_12m": {
+          "train_mean": 0.4118752348741075,
+          "test_mean": 4.448689138576779,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 1.0,
+          "test_p90": 1.0,
+          "standardized_mean_difference_test_minus_train": 0.14163622749880495,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.0
+        },
+        "prs_merged_12m": {
+          "train_mean": 0.4118752348741075,
+          "test_mean": 0.552434456928839,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 1.0,
+          "test_p90": 1.0,
+          "standardized_mean_difference_test_minus_train": 0.02196238555885813,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0,
+          "missing_rate_change_test_minus_train": 0.0,
+          "population_stability_index": 0.0
+        },
+        "release_pr_follow_rate_12m": {
+          "train_mean": 0.06773750838178187,
+          "test_mean": 0.05224416730598821,
+          "train_median": 0.0,
+          "test_median": 0.0,
+          "train_p90": 0.0,
+          "test_p90": 0.0,
+          "standardized_mean_difference_test_minus_train": -0.06685925401282115,
+          "train_missing_rate": 0.0,
+          "test_missing_rate": 0.0003745318352059925,
+          "missing_rate_change_test_minus_train": 0.0003745318352059925,
+          "population_stability_index": 0.0022203532765737908
+        }
+      }
+    }
+  },
+  "interpretation_guidance": {
+    "absolute_smd_0_1": "small shift",
+    "absolute_smd_0_2": "noticeable shift",
+    "psi_above_0_2": "potentially meaningful distribution shift; investigate alongside outcome changes",
+    "caution": "Drift metrics are diagnostic signals, not causal proof and not a reason by themselves to change the test set or labels."
+  }
+}

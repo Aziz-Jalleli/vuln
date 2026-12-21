@@ -1,0 +1,54 @@
+{
+  "method": "Compare candidate classifiers and engineered activity-ratio features. Models were fitted on early training snapshots, selected by the later training snapshot (2024-11-27 through 2025-11-27), then refitted on training data and measured on the latest temporal test (2025-11-27 through 2026-11-27).",
+  "validation_selection_rule": "Validation period, not latest holdout, is the model-selection period.",
+  "latest_holdout_rows": 15703,
+  "candidates": {
+    "xgb_base": {
+      "forward_validation_macro_f1": 0.7490640241182609,
+      "latest_holdout_macro_f1": 0.7447846627989269,
+      "latest_holdout_per_class_f1": {
+        "low": 0.8454986047877808,
+        "medium": 0.5939181579276687,
+        "high": 0.7949372256813311
+      }
+    },
+    "xgb_engineered": {
+      "forward_validation_macro_f1": 0.7483206341371815,
+      "latest_holdout_macro_f1": 0.7472141710198147,
+      "latest_holdout_per_class_f1": {
+        "low": 0.8471794871794872,
+        "medium": 0.5968269957189625,
+        "high": 0.7976360301609945
+      }
+    },
+    "hist_gradient_boosting": {
+      "forward_validation_macro_f1": 0.7492582920376437,
+      "latest_holdout_macro_f1": 0.741671486528506,
+      "latest_holdout_per_class_f1": {
+        "low": 0.8431715493368314,
+        "medium": 0.5863167282456364,
+        "high": 0.7955261820030504
+      }
+    },
+    "random_forest": {
+      "forward_validation_macro_f1": 0.7496857733827526,
+      "latest_holdout_macro_f1": 0.7374588643377397,
+      "latest_holdout_per_class_f1": {
+        "low": 0.8564633463905987,
+        "medium": 0.5682482259635453,
+        "high": 0.7876650206590748
+      }
+    },
+    "extra_trees": {
+      "forward_validation_macro_f1": 0.7511547678579454,
+      "latest_holdout_macro_f1": 0.7398386751953326,
+      "latest_holdout_per_class_f1": {
+        "low": 0.8546863988724454,
+        "medium": 0.5741971207087486,
+        "high": 0.7906325060048038
+      }
+    }
+  },
+  "decision": "Keep the current XGBoost scan profile. No candidate reached 0.80 on the latest holdout; engineered XGBoost has the highest holdout score but slightly lower forward validation than the baseline, so it is not selected for serving.",
+  "limitations": "Several experiments used this same latest holdout for diagnostics, so it is no longer a pristine untouched future test. Confirm any future model on a new future outcome window."
+}

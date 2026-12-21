@@ -1,0 +1,206 @@
+{
+  "collected_at": "2026-11-27",
+  "collection_errors": {
+    "github_activity": 2604,
+    "github_issues": 0,
+    "release_pr_links": 0
+  },
+  "dated_status_snapshots": 1917,
+  "ecosystem": "maven",
+  "exclusions_by_reason": {
+    "early": {
+      "no_github_activity_record": 2494,
+      "no_release_before_T": 130,
+      "y_class_null_kept_for_binary_target": 1136
+    },
+    "test": {
+      "no_github_activity_record": 2592,
+      "no_release_before_T": 4,
+      "y_class_null_kept_for_binary_target": 1315
+    },
+    "train": {
+      "no_github_activity_record": 2550,
+      "no_release_before_T": 58,
+      "y_class_null_kept_for_binary_target": 1198
+    }
+  },
+  "extra_release_feature_names": [
+    "releases_3m",
+    "stable_releases_12m",
+    "max_gap_days",
+    "last_gap_days",
+    "overdue_ratio",
+    "last_gap_ratio",
+    "releases_per_year"
+  ],
+  "feature_names": [
+    "days_since_last_release",
+    "days_since_last_stable_release",
+    "releases_6m",
+    "releases_12m",
+    "releases_prev_12m",
+    "releases_trend",
+    "releases_total",
+    "age_days",
+    "mean_gap_days",
+    "median_gap_days",
+    "gap_cv",
+    "major_versions",
+    "prerelease_share_12m",
+    "commits_12m",
+    "days_since_last_commit",
+    "issues_opened_12m",
+    "issues_closed_12m",
+    "prs_merged_12m",
+    "release_pr_follow_rate_12m",
+    "commits_recent_6m",
+    "commits_prior_6m",
+    "issues_opened_recent_6m",
+    "issues_opened_prior_6m",
+    "issues_closed_recent_6m",
+    "issues_closed_prior_6m",
+    "prs_merged_recent_6m",
+    "prs_merged_prior_6m"
+  ],
+  "input_sha256": {
+    "github_activity_maven.jsonl.gz": "a6e2fd3d1eed1d1b74c2250702af2c58a0ab84c1d9e70186f02acbb5358740b2",
+    "github_issues_maven.jsonl.gz": "1dfb161b4f878c8b320dfe0f94e312d1fc38fd804a58380d32efda7018b7aaf0",
+    "maintenance_status_snapshots_maven.jsonl": "4483df2f501dc3ccd7099d2ffb942bd77bbfb25f312c447ca3ceae79cfe020fb",
+    "maven_collection_meta.json": "54fa414fc084eeb26beaf8a24d51e79778a27669c9a4f6ef00e4393bbb2d73e4",
+    "maven_release_history.jsonl.gz": "b1f2b996e6d98ba443893ad671d7070230ab5e08b532a3d046b1140713b67ac7"
+  },
+  "label_changes_v1_to_v2": {
+    "early": {
+      "rows_with_status_event": 0,
+      "v1=excluded_in_v1|v2=continuing": 1323,
+      "v1=excluded_in_v1|v2=null_in_v2": 1136,
+      "v1=excluded_in_v1|v2=stalled": 35,
+      "v1=high|v2=dormant": 254,
+      "v1=low|v2=continuing": 864,
+      "v1=low|v2=stalled": 22,
+      "v1=medium|v2=continuing": 38,
+      "v1=medium|v2=dormant": 54,
+      "v1=medium|v2=stalled": 225
+    },
+    "test": {
+      "rows_with_status_event": 0,
+      "v1=excluded_in_v1|v2=continuing": 1252,
+      "v1=excluded_in_v1|v2=null_in_v2": 1315,
+      "v1=excluded_in_v1|v2=stalled": 25,
+      "v1=high|v2=dormant": 337,
+      "v1=low|v2=continuing": 803,
+      "v1=low|v2=stalled": 25,
+      "v1=medium|v2=continuing": 22,
+      "v1=medium|v2=dormant": 32,
+      "v1=medium|v2=stalled": 266
+    },
+    "train": {
+      "rows_with_status_event": 0,
+      "v1=excluded_in_v1|v2=continuing": 1319,
+      "v1=excluded_in_v1|v2=null_in_v2": 1198,
+      "v1=excluded_in_v1|v2=stalled": 33,
+      "v1=high|v2=dormant": 297,
+      "v1=low|v2=continuing": 802,
+      "v1=low|v2=stalled": 21,
+      "v1=medium|v2=continuing": 35,
+      "v1=medium|v2=dormant": 40,
+      "v1=medium|v2=stalled": 278
+    }
+  },
+  "label_policy": "Outcome observed in the 365 days after T (start < date <= end). y_release_stop = 1 when the package publishes NO stable (non-prerelease) release in the window; defined for every package with a release history, whether or not GitHub data exists. y_class (3 classes, thresholds are only '>= 1'): continuing = at least 1 stable release; stalled = no stable release but at least 1 prerelease or at least 1 default-branch commit; dormant = no release of any kind and 0 commits. y_class is null (row kept for the binary target) when the package has no complete future commit observation and no release in the window decides it. Deprecation/archive events are NOT part of the label (their dates are unknown); they are an audit field only. Maintenance activity is an observed-activity measure, not a safety or vulnerability score. Maven: pre-releases are recognised by qualifier words (alpha, beta, rc, cr, M1, snapshot, ...), not by semver.",
+  "label_policy_version": "v2-release-continuation",
+  "npm_history_audit": {
+    "future_release_rows": 95,
+    "packages": 4081,
+    "raw_records": 4081
+  },
+  "outcome_columns_not_features": [
+    "n_stable_releases",
+    "n_releases_any",
+    "future_commits",
+    "future_issues_closed",
+    "y_release_stop",
+    "y_class"
+  ],
+  "periods": {
+    "early": {
+      "T": "2023-11-28",
+      "file": "dataset_train.csv",
+      "outcome_window_end": "2024-11-27"
+    },
+    "test": {
+      "T": "2025-11-27",
+      "file": "dataset_test.csv",
+      "outcome_window_end": "2026-11-27"
+    },
+    "train": {
+      "T": "2024-11-27",
+      "file": "dataset_validation.csv",
+      "outcome_window_end": "2025-11-27"
+    }
+  },
+  "roles": {
+    "early": "training",
+    "test": "diagnostic holdout (inspected in earlier experiments; not pristine)",
+    "train": "validation (model selection)"
+  },
+  "splits": {
+    "early": {
+      "duplicate_package_snapshot": 0,
+      "infinite_feature_cells": 0,
+      "missing_feature_cells": 38733,
+      "packages": 3951,
+      "repositories": 981,
+      "rows": 3951,
+      "rows_with_github_features": 1457,
+      "y_class": {
+        "continuing": 2225,
+        "dormant": 308,
+        "stalled": 282
+      },
+      "y_class_null": 1136,
+      "y_release_stop": {
+        "0": 2225,
+        "1": 1726
+      }
+    },
+    "test": {
+      "duplicate_package_snapshot": 0,
+      "infinite_feature_cells": 0,
+      "missing_feature_cells": 40329,
+      "packages": 4077,
+      "repositories": 1000,
+      "rows": 4077,
+      "rows_with_github_features": 1485,
+      "y_class": {
+        "continuing": 2077,
+        "dormant": 369,
+        "stalled": 316
+      },
+      "y_class_null": 1315,
+      "y_release_stop": {
+        "0": 2077,
+        "1": 2000
+      }
+    },
+    "train": {
+      "duplicate_package_snapshot": 0,
+      "infinite_feature_cells": 0,
+      "missing_feature_cells": 39610,
+      "packages": 4023,
+      "repositories": 991,
+      "rows": 4023,
+      "rows_with_github_features": 1473,
+      "y_class": {
+        "continuing": 2156,
+        "dormant": 337,
+        "stalled": 332
+      },
+      "y_class_null": 1198,
+      "y_release_stop": {
+        "0": 2156,
+        "1": 1867
+      }
+    }
+  }
+}

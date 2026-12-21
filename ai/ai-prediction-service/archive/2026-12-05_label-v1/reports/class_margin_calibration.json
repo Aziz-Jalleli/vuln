@@ -1,0 +1,181 @@
+{
+  "method": "Choose additive low/medium log-probability margins on 4 grouped OOF folds; validate on the fifth; apply once to held-out test.",
+  "model_version": "xgb-npm-2026-11-27-multi-period-v8",
+  "train_rows": 30523,
+  "calibration_fit_rows": 24417,
+  "calibration_validation_rows": 6106,
+  "same_package_kept_in_one_calibration_partition": true,
+  "selected_biases": {
+    "low": 0.35,
+    "medium": 0.05,
+    "high": 0.0
+  },
+  "calibration_fit": {
+    "uncalibrated": {
+      "macro_f1": 0.7864316451877911,
+      "accuracy": 0.8083302617029119,
+      "per_class_f1": {
+        "low": 0.8786920301153829,
+        "medium": 0.656089985729875,
+        "high": 0.8245129197181152
+      },
+      "per_class_support": {
+        "low": 11748,
+        "medium": 5855,
+        "high": 6814
+      },
+      "confusion_matrix_actual_rows_predicted_columns_low_medium_high": [
+        [
+          9862,
+          1436,
+          450
+        ],
+        [
+          704,
+          3908,
+          1243
+        ],
+        [
+          133,
+          714,
+          5967
+        ]
+      ]
+    },
+    "calibrated_macro_f1_optimization_score": 0.7869159824484401
+  },
+  "calibration_validation": {
+    "uncalibrated": {
+      "macro_f1": 0.786157722745513,
+      "accuracy": 0.8090402882410743,
+      "per_class_f1": {
+        "low": 0.8815906266642997,
+        "medium": 0.6513977770293028,
+        "high": 0.8254847645429363
+      },
+      "per_class_support": {
+        "low": 2938,
+        "medium": 1464,
+        "high": 1704
+      },
+      "confusion_matrix_actual_rows_predicted_columns_low_medium_high": [
+        [
+          2483,
+          356,
+          99
+        ],
+        [
+          180,
+          967,
+          317
+        ],
+        [
+          32,
+          182,
+          1490
+        ]
+      ]
+    },
+    "calibrated": {
+      "macro_f1": 0.7852251425377909,
+      "accuracy": 0.8111693416311825,
+      "per_class_f1": {
+        "low": 0.8855807512549766,
+        "medium": 0.6490066225165563,
+        "high": 0.8210880538418396
+      },
+      "per_class_support": {
+        "low": 2938,
+        "medium": 1464,
+        "high": 1704
+      },
+      "confusion_matrix_actual_rows_predicted_columns_low_medium_high": [
+        [
+          2558,
+          287,
+          93
+        ],
+        [
+          228,
+          931,
+          305
+        ],
+        [
+          53,
+          187,
+          1464
+        ]
+      ]
+    }
+  },
+  "held_out_test_once": {
+    "uncalibrated": {
+      "macro_f1": 0.7393802889782236,
+      "accuracy": 0.7620223470584604,
+      "per_class_f1": {
+        "low": 0.8408226510776166,
+        "medium": 0.582889686764888,
+        "high": 0.7944285290921663
+      },
+      "per_class_support": {
+        "low": 7680,
+        "medium": 3931,
+        "high": 4588
+      },
+      "confusion_matrix_actual_rows_predicted_columns_low_medium_high": [
+        [
+          5969,
+          1276,
+          435
+        ],
+        [
+          498,
+          2354,
+          1079
+        ],
+        [
+          51,
+          516,
+          4021
+        ]
+      ]
+    },
+    "calibrated": {
+      "macro_f1": 0.7420782982513136,
+      "accuracy": 0.768072103216248,
+      "per_class_f1": {
+        "low": 0.8495563046020499,
+        "medium": 0.5808597748208802,
+        "high": 0.7958188153310104
+      },
+      "per_class_support": {
+        "low": 7680,
+        "medium": 3931,
+        "high": 4588
+      },
+      "confusion_matrix_actual_rows_predicted_columns_low_medium_high": [
+        [
+          6175,
+          1092,
+          413
+        ],
+        [
+          614,
+          2270,
+          1047
+        ],
+        [
+          68,
+          523,
+          3997
+        ]
+      ]
+    },
+    "paired_bootstrap_95ci_macro_f1_lift": [
+      0.0002620676377379727,
+      0.0051268646307241
+    ],
+    "test_cutoff": "2025-11-27"
+  },
+  "decision": "This is an experiment only. The serving model and metadata were not modified."
+}

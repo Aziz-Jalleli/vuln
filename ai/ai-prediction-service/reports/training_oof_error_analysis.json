@@ -1,0 +1,54 @@
+{
+  "method": "5-fold stratified out-of-fold predictions on training data",
+  "seed": 42,
+  "model_version_params_from": "xgb-npm-2026-11-27-multi-period-v8",
+  "n_rows": 30523,
+  "macro_f1_oof": 0.7863781015625403,
+  "confusion_matrix_actual_rows_predicted_columns_low_medium_high": [
+    [
+      12345,
+      1792,
+      549
+    ],
+    [
+      884,
+      4875,
+      1560
+    ],
+    [
+      165,
+      896,
+      7457
+    ]
+  ],
+  "per_class": {
+    "low": {
+      "precision": 0.9216813498581454,
+      "recall": 0.84059648644968,
+      "f1": 0.8792735042735043,
+      "support": 14686,
+      "predicted_count": 13394
+    },
+    "medium": {
+      "precision": 0.6445854819516065,
+      "recall": 0.6660746003552398,
+      "f1": 0.6551538771670474,
+      "support": 7319,
+      "predicted_count": 7563
+    },
+    "high": {
+      "precision": 0.7795316746811625,
+      "recall": 0.8754402441887768,
+      "f1": 0.8247069232470692,
+      "support": 8518,
+      "predicted_count": 9566
+    }
+  },
+  "medium_errors": {
+    "actual_medium_predicted_low": 884,
+    "actual_medium_predicted_high": 1560,
+    "actual_low_predicted_medium": 1792,
+    "actual_high_predicted_medium": 896
+  },
+  "note": "OOF results are training diagnostics, not an independent final performance estimate. The held-out test set was not loaded."
+}

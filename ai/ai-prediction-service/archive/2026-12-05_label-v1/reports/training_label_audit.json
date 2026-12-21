@@ -1,0 +1,43 @@
+{
+  "training_rows": 30523,
+  "labels_recomputed_from_raw_sources_match_dataset": true,
+  "label_mismatches": 0,
+  "policy_branch_counts_by_true_and_oof_label": {
+    "high_predicted_high": {
+      "no releases/commits/closures => high": 7457
+    },
+    "high_predicted_low": {
+      "no releases/commits/closures => high": 165
+    },
+    "high_predicted_medium": {
+      "no releases/commits/closures => high": 896
+    },
+    "low_predicted_high": {
+      "2+ releases => low": 443,
+      "1 release + sustained commits/issues => low": 106
+    },
+    "low_predicted_low": {
+      "2+ releases => low": 11527,
+      "1 release + sustained commits/issues => low": 818
+    },
+    "low_predicted_medium": {
+      "2+ releases => low": 1228,
+      "1 release + sustained commits/issues => low": 564
+    },
+    "medium_predicted_high": {
+      "no release + some commits/closures => medium": 1047,
+      "1 release + no sustained repo activity => medium": 513
+    },
+    "medium_predicted_low": {
+      "no release + some commits/closures => medium": 719,
+      "1 release + no sustained repo activity => medium": 165
+    },
+    "medium_predicted_medium": {
+      "no release + some commits/closures => medium": 4408,
+      "1 release + no sustained repo activity => medium": 467
+    }
+  },
+  "sample_rows_written": 48,
+  "sample_method": "Up to 8 highest-confidence OOF mistakes for each actual-to-predicted class pair; values come from future outcome windows and are only used to audit labels.",
+  "note": "The policy deterministically defines these labels. Agreement confirms implementation consistency, not that the policy is a perfect measure of real-world maintenance quality."
+}
