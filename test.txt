@@ -1,0 +1,27 @@
+Which dependencies in my latest scan are vulnerable? Show their versions, severity, and recommended fixes, using the indexed scan evidence.
+
+lodash	4.17.20
+minikube status
+minikube -p minikube start
+kubectl --context minikube -n vulnexus-dev get pods
+minikube -p minikube tunnel
+
+kubectl -n vulnexus-monitoring port-forward service/grafana 3000:3000
+
+kubectl -n vulnexus-monitoring port-forward service/prometheus 9090:9090
+
+ kubectl -n vulnexus-monitoring port-forward service/prometheus 9090:9090
+
+
+webhooksceret Pwm9mhR6KGl3MH498Rs_M1sfa0WIz6B6gtJn-w5M7Zs
+
+python webhook/relay.py serve
+ngrok http 8787
+
+
+
+minikube start -p minikube --driver=docker
+kubectl --context minikube -n vulnexus get pods
+kubectl --context minikube -n ingress-nginx port-forward service/ingress-nginx-controller 80:80
+cd "$HOME\Desktop\Vulnexus"
+python webhook/relay.py serve
