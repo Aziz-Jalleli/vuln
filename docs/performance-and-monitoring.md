@@ -53,6 +53,23 @@ $encoded = kubectl -n vulnexus-monitoring get secret grafana-admin -o jsonpath='
 
 Keep the password private. Open Prometheus with `kubectl -n vulnexus-monitoring port-forward service/prometheus 9090:9090` and inspect http://localhost:9090/targets. Stop either port-forward with Ctrl+C. These services are local and are not added to the public frontend ingress.
 
+### Grafana alerts
+
+The monitoring installer provisions four rules in **Alerting → Alert rules**, under the Vulnexus folder.
+
+| Rule | Fires when |
+| --- | --- |
+| Gateway unavailable | Gateway scrape is down or missing for 2 minutes |
+| Gateway server errors | More than 5% of requests return 5xx for 5 minutes |
+| Gateway slow responses | Mean response time exceeds 1 second for 5 minutes |
+| Last JMeter run failed | The latest published stable run has at least one failure |
+
+Rules evaluate every minute. The JMeter rule remains active until a later successful run replaces the results. Missing request or JMeter data does not fire those rules. Thresholds are in `monitoring/alerts.yaml`.
+
+Run `python monitoring/install.py` on the Minikube host, then port-forward Grafana as shown above. The main Jenkins pipeline also runs the installer when monitoring is enabled. The installer restarts monitoring pods to load changes. Grafana uses temporary storage, so save any manually created dashboards before running it.
+
+Alerts appear in Grafana automatically. To receive email or chat notifications, configure a contact point and notification policy in Grafana. No external notification destination is configured by default. Provisioned rules are edited in the file and applied by rerunning the installer.
+
 ## Ollama checks
 
 Start Ollama and make sure the chat model is installed. The script uses the Ollama `/api/chat` endpoint directly with synthetic evidence and a system prompt based on the Vulnexus assistant. It checks a grounded fact, missing evidence, an instruction embedded in evidence and the distinction between maintenance risk and confirmed vulnerabilities.

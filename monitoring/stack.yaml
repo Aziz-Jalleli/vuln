@@ -131,10 +131,13 @@ spec:
             - {name: data, mountPath: /var/lib/grafana}
             - {name: config, mountPath: /etc/grafana/provisioning/datasources/datasource.yaml, subPath: datasource.yaml, readOnly: true}
             - {name: config, mountPath: /etc/grafana/provisioning/dashboards/provider.yaml, subPath: provider.yaml, readOnly: true}
+            - {name: alerts, mountPath: /etc/grafana/provisioning/alerting/alerts.yaml, subPath: alerts.yaml, readOnly: true}
             - {name: config, mountPath: /var/lib/grafana/dashboards/dashboard.json, subPath: dashboard.json, readOnly: true}
       volumes:
         - name: config
           configMap: {name: grafana-provisioning}
+        - name: alerts
+          configMap: {name: grafana-alerts}
         - name: data
           emptyDir: {}
 ---
