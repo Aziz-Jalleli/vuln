@@ -14,6 +14,25 @@ Run it manually from the repository root with Python and `kubectl` available.
 
 Use `--namespace vulnexus-dev` for development and `--max-mean-ms 1500` to change the threshold. Results are written to `performance/results/` by default. Jenkins archives the JTL, JSON summary and JUnit report under the build number. The temporary Job and ConfigMap are removed after the run. The cluster needs to pull `justb4/jmeter:5.5` on its first run.
 
+## Classroom-style campaign
+
+Open `performance/vulnexus-campaign.jmx` in JMeter's GUI. It includes named transactions, HTTP assertions, think time, configurable users and ramp-up, and an optional CSV-backed login flow that extracts the access token for the profile request. The Jenkins `plan.jmx` remains the short smoke check.
+
+For a local campaign, keep `kubectl -n vulnexus port-forward service/frontend 5173:80` running. The default target is `localhost:5173`. With JMeter installed, run from the repository root and replace the path to `jmeter.bat` with your installation path.
+
+```powershell
+$jmeter = 'C:\tools\apache-jmeter\bin\jmeter.bat'
+New-Item -ItemType Directory -Force performance/results | Out-Null
+& $jmeter -n -t performance/vulnexus-campaign.jmx -Jusers=1 -Jloops=10 -Jramp=1 -JthinkMs=500 -l performance/results/baseline.jtl -e -o performance/results/baseline-report
+./.venv-ci/Scripts/python.exe performance/check_campaign.py performance/results/baseline.jtl
+```
+
+Open `performance/results/baseline-report/index.html` for the HTML report. Use a new report directory for each run. The checker reports P95 and error rate per transaction, with default limits of 1,000 ms and 1%. Pass `--max-p95-ms` and `--max-error-rate` to adjust them. Error rate is a fraction.
+
+For a larger local load, change `-Jusers=5 -Jramp=5 -Jloops=20`. Increase gradually while watching Grafana. The plan is intended for your local cluster. Higher loads compete with the application for resources.
+
+For the optional authenticated flow, copy `performance/users.example.csv` to `performance/users.csv` and add dedicated test accounts. The file is ignored by Git. Set `-JauthUsers=1` and `-JusersFile` to the absolute CSV path. Login creates a session, so use test accounts. The public flow runs by default. The authenticated flow requires valid accounts and was not verified against a real login in the local campaign test.
+
 ## Prometheus and Grafana
 
 The monitoring namespace contains ClusterIP services for Prometheus and Grafana. Prometheus scrapes the stable gateway's Micrometer endpoint and the last published stable JMeter summary every 15 seconds. The provisioned **Vulnexus Gateway** dashboard shows scrape availability, JVM memory, request rate, mean latency and the last JMeter mean and failure count. Each stable performance run updates the summary. Development runs remain in Jenkins artifacts. Gateway metrics appear after a gateway image containing the new dependency is deployed. Grafana and Prometheus data use temporary storage and can be lost when their pods are replaced.
