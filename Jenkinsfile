@@ -6,6 +6,12 @@ pipeline {
         disableConcurrentBuilds()
     }
 
+    parameters {
+        booleanParam(name: 'ENABLE_MONITORING', defaultValue: true, description: 'Install Prometheus and Grafana on main')
+        booleanParam(name: 'RUN_PERFORMANCE', defaultValue: true, description: 'Run local JMeter smoke load after deployment')
+        booleanParam(name: 'RUN_OLLAMA_EVAL', defaultValue: false, description: 'Run synthetic Ollama safety and grounding checks')
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -53,6 +59,43 @@ pipeline {
                     $target = if ($env:BRANCH_NAME -eq 'main') { 'stable' } else { 'dev' }
                     ./jenkins/ci.ps1 -Phase Verify -Environment $target
                 '''
+            }
+        }
+        stage('Monitoring') {
+            when { allOf { branch 'main'; expression { params.ENABLE_MONITORING != false } } }
+            steps {
+                powershell '& ./.venv-ci/Scripts/python.exe monitoring/install.py; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }'
+            }
+        }
+        stage('Performance') {
+            when { allOf { anyOf { branch 'develop'; branch 'main' }; expression { params.RUN_PERFORMANCE != false } } }
+            steps {
+                powershell '''
+                    $ns = if ($env:BRANCH_NAME -eq 'main') { 'vulnexus' } else { 'vulnexus-dev' }
+                    & ./.venv-ci/Scripts/python.exe performance/run.py --namespace $ns --output "performance/results/$env:BUILD_NUMBER"
+                    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                '''
+            }
+            post {
+                always {
+                    junit testResults: "performance/results/${env.BUILD_NUMBER}/junit.xml", allowEmptyResults: true
+                    archiveArtifacts artifacts: "performance/results/${env.BUILD_NUMBER}/*", allowEmptyArchive: true
+                }
+            }
+        }
+        stage('Ollama evaluation') {
+            when { expression { params.RUN_OLLAMA_EVAL == true } }
+            steps {
+                powershell '''
+                    & ./.venv-ci/Scripts/python.exe evaluation/ollama_eval.py --output "evaluation/results/$env:BUILD_NUMBER"
+                    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                '''
+            }
+            post {
+                always {
+                    junit testResults: "evaluation/results/${env.BUILD_NUMBER}/junit.xml", allowEmptyResults: true
+                    archiveArtifacts artifacts: "evaluation/results/${env.BUILD_NUMBER}/*", allowEmptyArchive: true
+                }
             }
         }
     }

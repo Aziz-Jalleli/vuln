@@ -1,0 +1,204 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: vulnexus-monitoring
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+    scrape_configs:
+      - job_name: prometheus
+        static_configs:
+          - targets: ['localhost:9090']
+      - job_name: vulnexus-gateway
+        metrics_path: /actuator/prometheus
+        static_configs:
+          - targets: ['api-gateway.vulnexus.svc.cluster.local:8080']
+      - job_name: jmeter
+        static_configs:
+          - targets: ['jmeter-results:80']
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: vulnexus-monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: prometheus}
+  template:
+    metadata:
+      labels: {app: prometheus}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {fsGroup: 65534}
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v3.5.0
+          args: ['--config.file=/etc/prometheus/prometheus.yml', '--storage.tsdb.path=/prometheus', '--storage.tsdb.retention.time=2d']
+          ports: [{containerPort: 9090}]
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          readinessProbe:
+            httpGet: {path: /-/ready, port: 9090}
+          volumeMounts:
+            - {name: config, mountPath: /etc/prometheus, readOnly: true}
+            - {name: data, mountPath: /prometheus}
+      volumes:
+        - name: config
+          configMap: {name: prometheus-config}
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: vulnexus-monitoring
+spec:
+  selector: {app: prometheus}
+  ports: [{port: 9090, targetPort: 9090}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-provisioning
+  namespace: vulnexus-monitoring
+data:
+  datasource.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        uid: prometheus
+        type: prometheus
+        access: proxy
+        url: http://prometheus:9090
+        isDefault: true
+  provider.yaml: |
+    apiVersion: 1
+    providers:
+      - name: Vulnexus
+        type: file
+        options:
+          path: /var/lib/grafana/dashboards
+  dashboard.json: |
+    {
+      "uid": "vulnexus-gateway", "title": "Vulnexus Gateway", "schemaVersion": 39,
+      "refresh": "15s", "time": {"from": "now-1h", "to": "now"},
+      "panels": [
+        {"id": 5, "title": "Last JMeter run mean (ms)", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "gridPos": {"x": 0, "y": 16, "w": 12, "h": 8}, "targets": [{"expr": "vulnexus_jmeter_mean_ms", "refId": "A"}]},
+        {"id": 6, "title": "Last JMeter run failures", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "gridPos": {"x": 12, "y": 16, "w": 12, "h": 8}, "targets": [{"expr": "vulnexus_jmeter_failures", "refId": "A"}]},
+        {"id": 1, "title": "HTTP requests per second", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8}, "targets": [{"expr": "sum(rate(http_server_requests_seconds_count{job=\"vulnexus-gateway\"}[2m]))", "refId": "A"}]},
+        {"id": 2, "title": "Mean HTTP latency (seconds)", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8}, "targets": [{"expr": "sum(rate(http_server_requests_seconds_sum{job=\"vulnexus-gateway\"}[2m])) / sum(rate(http_server_requests_seconds_count{job=\"vulnexus-gateway\"}[2m]))", "refId": "A"}]},
+        {"id": 3, "title": "JVM memory used (bytes)", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8}, "targets": [{"expr": "sum(jvm_memory_used_bytes{job=\"vulnexus-gateway\"})", "refId": "A"}]},
+        {"id": 4, "title": "Gateway scrape up", "type": "timeseries", "datasource": {"type": "prometheus", "uid": "prometheus"}, "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8}, "targets": [{"expr": "up{job=\"vulnexus-gateway\"}", "refId": "A"}]}
+      ]
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: vulnexus-monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: grafana}
+  template:
+    metadata:
+      labels: {app: grafana}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {fsGroup: 472}
+      containers:
+        - name: grafana
+          image: grafana/grafana:12.1.0
+          env:
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: grafana-admin, key: password}
+            - {name: GF_USERS_ALLOW_SIGN_UP, value: 'false'}
+          ports: [{containerPort: 3000}]
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          readinessProbe:
+            httpGet: {path: /api/health, port: 3000}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/grafana}
+            - {name: config, mountPath: /etc/grafana/provisioning/datasources/datasource.yaml, subPath: datasource.yaml, readOnly: true}
+            - {name: config, mountPath: /etc/grafana/provisioning/dashboards/provider.yaml, subPath: provider.yaml, readOnly: true}
+            - {name: config, mountPath: /var/lib/grafana/dashboards/dashboard.json, subPath: dashboard.json, readOnly: true}
+      volumes:
+        - name: config
+          configMap: {name: grafana-provisioning}
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: vulnexus-monitoring
+spec:
+  selector: {app: grafana}
+  ports: [{port: 3000, targetPort: 3000}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jmeter-results-nginx
+  namespace: vulnexus-monitoring
+data:
+  default.conf: |
+    server {
+      listen 80;
+      location = /metrics {
+        default_type text/plain;
+        alias /metrics/results.prom;
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jmeter-results
+  namespace: vulnexus-monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: jmeter-results}
+  template:
+    metadata:
+      labels: {app: jmeter-results}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports: [{containerPort: 80}]
+          resources:
+            requests: {cpu: 20m, memory: 16Mi}
+            limits: {memory: 64Mi}
+          readinessProbe:
+            httpGet: {path: /metrics, port: 80}
+          volumeMounts:
+            - {name: config, mountPath: /etc/nginx/conf.d, readOnly: true}
+            - {name: results, mountPath: /metrics, readOnly: true}
+      volumes:
+        - name: config
+          configMap: {name: jmeter-results-nginx}
+        - name: results
+          configMap: {name: jmeter-results}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jmeter-results
+  namespace: vulnexus-monitoring
+spec:
+  selector: {app: jmeter-results}
+  ports: [{port: 80, targetPort: 80}]

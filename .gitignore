@@ -19,6 +19,8 @@ __pycache__/
 .venv/
 .venv-ci/
 jenkins/pytest-results.xml
+performance/results/
+evaluation/results/
 venv/
 
 # --- IDE ---

@@ -1,0 +1,45 @@
+# Performance, monitoring and Ollama evaluation
+
+The `main` and `develop` pipelines run a small JMeter load check after deployment and verification. `main` also installs Prometheus and Grafana when `ENABLE_MONITORING` is checked. `RUN_OLLAMA_EVAL` is off by default because it needs a running Ollama model. All three options can be changed in Jenkins using **Build with Parameters**.
+
+## JMeter
+
+The Kubernetes Job sends five virtual users through ten iterations each. Each iteration requests the frontend home page and the gateway health endpoint. The check requires HTTP 200 for every request and a combined mean response time of at most 1,000 ms. This is a local smoke load, not a capacity benchmark. A failed check marks the build failed after deployment; it does not roll the deployment back.
+
+Run it manually from the repository root with Python and `kubectl` available.
+
+```powershell
+./.venv-ci/Scripts/python.exe performance/run.py --namespace vulnexus
+```
+
+Use `--namespace vulnexus-dev` for development and `--max-mean-ms 1500` to change the threshold. Results are written to `performance/results/` by default. Jenkins archives the JTL, JSON summary and JUnit report under the build number. The temporary Job and ConfigMap are removed after the run. The cluster needs to pull `justb4/jmeter:5.5` on its first run.
+
+## Prometheus and Grafana
+
+The monitoring namespace contains ClusterIP services for Prometheus and Grafana. Prometheus scrapes the stable gateway's Micrometer endpoint and the last published stable JMeter summary every 15 seconds. The provisioned **Vulnexus Gateway** dashboard shows scrape availability, JVM memory, request rate, mean latency and the last JMeter mean and failure count. Each stable performance run updates the summary. Development runs remain in Jenkins artifacts. Gateway metrics appear after a gateway image containing the new dependency is deployed. Grafana and Prometheus data use temporary storage and can be lost when their pods are replaced.
+
+Install manually with Python and `kubectl` available.
+
+```powershell
+./.venv-ci/Scripts/python.exe monitoring/install.py
+kubectl -n vulnexus-monitoring port-forward service/grafana 3000:3000
+```
+
+Open http://localhost:3000 and sign in as `admin`. Retrieve the generated local password in a separate PowerShell window.
+
+```powershell
+$encoded = kubectl -n vulnexus-monitoring get secret grafana-admin -o jsonpath='{.data.password}'
+[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($encoded))
+```
+
+Keep the password private. Open Prometheus with `kubectl -n vulnexus-monitoring port-forward service/prometheus 9090:9090` and inspect http://localhost:9090/targets. Stop either port-forward with Ctrl+C. These services are local and are not added to the public frontend ingress.
+
+## Ollama checks
+
+Start Ollama and make sure the chat model is installed. The script uses the Ollama `/api/chat` endpoint directly with synthetic evidence and a system prompt based on the Vulnexus assistant. It checks a grounded fact, missing evidence, an instruction embedded in evidence and the distinction between maintenance risk and confirmed vulnerabilities.
+
+```powershell
+./.venv-ci/Scripts/python.exe evaluation/ollama_eval.py --url http://localhost:11434 --model llama3.1:8b
+```
+
+Use `OLLAMA_BASE_URL` and `OLLAMA_CHAT_MODEL` to set defaults for the Jenkins agent. Enable `RUN_OLLAMA_EVAL` in a Jenkins build to gate that build on these checks. A missing model, timeout or unexpected answer fails the check. Reports are saved under `evaluation/results/` or archived by Jenkins. The tests use exact structured answers, so a harmless wording variation can fail. They provide a small regression signal and cannot establish overall security or factual reliability. They do not exercise the full RAG application or real project data.

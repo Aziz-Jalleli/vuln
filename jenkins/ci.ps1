@@ -125,6 +125,7 @@ switch ($Phase) {
         try {
             Invoke-Checked $Python @('-m', 'pytest', '-q', 'tests', '--junitxml=../../jenkins/pytest-results.xml')
         } finally { Pop-Location }
+        Invoke-Checked $Python @('-m', 'unittest', 'performance.test_checks')
         $Package = Get-Content -Raw 'frontend/frontend/package.json' | ConvertFrom-Json
         if ($Package.scripts.PSObject.Properties.Name -contains 'test') {
             Push-Location 'frontend/frontend'
@@ -211,6 +212,9 @@ switch ($Phase) {
             [IO.File]::WriteAllText($Rendered, $Manifest, (New-Object Text.UTF8Encoding($false)))
             Invoke-Kube @('apply', '-f', $Rendered)
         } finally { Remove-Item -LiteralPath $Rendered -ErrorAction SilentlyContinue }
+        if ($Environment -eq 'stable') {
+            Invoke-Kube @('apply', '-f', 'k8s/ingress.yaml')
+        }
         foreach ($Service in $Services) {
             Invoke-Kube @('rollout', 'status', "deployment/$($Service.Name)", '--timeout=600s')
         }

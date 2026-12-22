@@ -89,7 +89,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info        # `gateway` removed: it listed all your routes publicly
+        include: health,info,prometheus
 
 vulnexus:
   security:

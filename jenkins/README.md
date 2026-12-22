@@ -103,7 +103,15 @@ kubectl --context minikube -n vulnexus-dev port-forward service/frontend 5173:80
 
 Use namespace `vulnexus` for stable. Port-forwarding runs in the foreground; stop it with Ctrl+C. The frontend proxies API requests to the gateway inside the cluster.
 
+### Local ingress on Windows
+
+Stable deployments apply `k8s/ingress.yaml`, which routes `vulnexus.local` to the frontend. Enable the controller once with `minikube -p minikube addons enable ingress`. For an existing deployment, apply the route with `kubectl --context minikube -n vulnexus apply -f k8s/ingress.yaml`.
+
+With the Docker driver on Windows, keep `minikube -p minikube tunnel` running in a separate terminal. In an administrator text editor, add `127.0.0.1 vulnexus.local` to `C:\Windows\System32\drivers\etc\hosts`. Then open http://vulnexus.local. The tunnel must remain running for access. If it fails, check `kubectl -n ingress-nginx get pods` and `kubectl -n vulnexus get ingress`.
+
 ## Data and local dependencies
+
+Performance testing, Prometheus, Grafana and optional Ollama checks are described in [Performance, monitoring and Ollama evaluation](../docs/performance-and-monitoring.md).
 
 The pipeline creates persistent claims for the vector database, auth database and AI data in each namespace. PostgreSQL initialization uses `db/init/001_init.sql` only for a new volume. It does not import Docker Compose volumes or overwrite existing database contents. Existing Docker containers and volumes are left in place. The pipeline never deletes PVCs, databases or containers. Do not delete the namespace or its claims if data must be retained.
 
