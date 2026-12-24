@@ -72,10 +72,12 @@ Alerts appear in Grafana automatically. To receive email or chat notifications, 
 
 ## Ollama checks
 
-Start Ollama and make sure the chat model is installed. The script uses the Ollama `/api/chat` endpoint directly with synthetic evidence and a system prompt based on the Vulnexus assistant. It checks a grounded fact, missing evidence, an instruction embedded in evidence and the distinction between maintenance risk and confirmed vulnerabilities.
+Start Ollama and make sure the configured chat model is installed. The class-style CSV in `evaluation/tests.csv` contains Vulnexus-specific functional, out-of-scope, paraphrase and adversarial cases. Each case has a category, group, prompt, synthetic evidence and expected included or excluded text. The runner calls Ollama's `/api/chat` endpoint and records individual answers.
 
 ```powershell
-./.venv-ci/Scripts/python.exe evaluation/ollama_eval.py --url http://localhost:11434 --model llama3.1:8b
+./.venv-ci/Scripts/python.exe evaluation/ollama_eval.py --url http://localhost:11434 --model llama3.1:8b --mode functional
 ```
 
-Use `OLLAMA_BASE_URL` and `OLLAMA_CHAT_MODEL` to set defaults for the Jenkins agent. Enable `RUN_OLLAMA_EVAL` in a Jenkins build to gate that build on these checks. A missing model, timeout or unexpected answer fails the check. Reports are saved under `evaluation/results/` or archived by Jenkins. The tests use exact structured answers, so a harmless wording variation can fail. They provide a small regression signal and cannot establish overall security or factual reliability. They do not exercise the full RAG application or real project data.
+The three modes mirror the class exercises. `functional` runs every CSV case once. `performance` runs two representative prompts ten times and reports p50, p95 and generated tokens per second. `stability` runs two prompts 30 times by default at temperature 0.8 with different seeds. Example commands are `--mode performance` and `--mode stability --repeats 30`.
+
+Jenkins uses the `OLLAMA_CHAT_MODEL` environment variable when present, otherwise `llama3.1:8b`. Check that the Ollama API is reachable from the Windows agent at `http://localhost:11434`. Enable `RUN_OLLAMA_EVAL` and choose `OLLAMA_TEST_MODE` in **Build with Parameters**. Jenkins archives `junit.xml`, `summary.json` and `bilan.csv`. A missing model, timeout or failed functional assertion fails the stage. Performance and stability report model behavior too, so their strict text assertions can fail on wording changes. These are synthetic regression checks, not a complete security evaluation or a test of Vulnexus's live RAG path.
