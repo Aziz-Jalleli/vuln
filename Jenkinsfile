@@ -10,6 +10,8 @@ pipeline {
         booleanParam(name: 'ENABLE_MONITORING', defaultValue: true, description: 'Install Prometheus and Grafana on main')
         booleanParam(name: 'RUN_PERFORMANCE', defaultValue: true, description: 'Run local JMeter smoke load after deployment')
         booleanParam(name: 'RUN_OLLAMA_EVAL', defaultValue: false, description: 'Run synthetic Ollama safety and grounding checks')
+        choice(name: 'OLLAMA_TEST_MODE', choices: ['functional', 'performance', 'stability'], description: 'Class-style CSV evaluation mode')
+        string(name: 'OLLAMA_REPEATS', defaultValue: '30', description: 'Runs per case in stability mode')
     }
 
     stages {
@@ -87,7 +89,8 @@ pipeline {
             when { expression { params.RUN_OLLAMA_EVAL == true } }
             steps {
                 powershell '''
-                    & ./.venv-ci/Scripts/python.exe evaluation/ollama_eval.py --output "evaluation/results/$env:BUILD_NUMBER"
+                    $model = if ($env:OLLAMA_CHAT_MODEL) { $env:OLLAMA_CHAT_MODEL } else { 'llama3.1:8b' }
+                    & ./.venv-ci/Scripts/python.exe evaluation/ollama_eval.py --model $model --mode $env:OLLAMA_TEST_MODE --repeats $env:OLLAMA_REPEATS --output "evaluation/results/$env:BUILD_NUMBER"
                     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
                 '''
             }
