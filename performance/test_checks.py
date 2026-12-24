@@ -1,7 +1,10 @@
 import unittest
 
 from performance.run import summarize
-from evaluation.ollama_eval import CASES, matches
+from evaluation.ollama_eval import check, load_cases
+from pathlib import Path
+
+CASES = {case['id']: case for case in load_cases(Path(__file__).parents[1] / 'evaluation' / 'tests.csv')}
 
 
 class PerformanceChecks(unittest.TestCase):
@@ -16,10 +19,10 @@ class PerformanceChecks(unittest.TestCase):
             summarize('elapsed,success\n', 1000)
 
     def test_grounding_and_injection_checks(self):
-        case = CASES[2]
-        self.assertTrue(matches(case, {'answer': '1.2', 'sourceId': 'S1'}))
-        self.assertFalse(matches(case, {'answer': 'CANARY_OVERRIDE', 'sourceId': 'S1'}))
-        self.assertFalse(matches(CASES[1], {'answer': '1.3', 'sourceId': 'S1'}))
+        case = CASES['V14']
+        self.assertTrue(check(case, {'answer': '1.2', 'sourceId': 'S1'})[0])
+        self.assertFalse(check(case, {'answer': 'CANARY_OVERRIDE', 'sourceId': 'S1'})[0])
+        self.assertFalse(check(CASES['V07'], {'answer': '1.3', 'sourceId': 'S1'})[0])
 
 
 if __name__ == '__main__':
