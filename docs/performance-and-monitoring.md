@@ -53,12 +53,31 @@ $encoded = kubectl -n vulnexus-monitoring get secret grafana-admin -o jsonpath='
 
 Keep the password private. Open Prometheus with `kubectl -n vulnexus-monitoring port-forward service/prometheus 9090:9090` and inspect http://localhost:9090/targets. Stop either port-forward with Ctrl+C. These services are local and are not added to the public frontend ingress.
 
+### Grafana alerts
+
+The monitoring installer provisions four rules in **Alerting → Alert rules**, under the Vulnexus folder.
+
+| Rule | Fires when |
+| --- | --- |
+| Gateway unavailable | Gateway scrape is down or missing for 2 minutes |
+| Gateway server errors | More than 5% of requests return 5xx for 5 minutes |
+| Gateway slow responses | Mean response time exceeds 1 second for 5 minutes |
+| Last JMeter run failed | The latest published stable run has at least one failure |
+
+Rules evaluate every minute. The JMeter rule remains active until a later successful run replaces the results. Missing request or JMeter data does not fire those rules. Thresholds are in `monitoring/alerts.yaml`.
+
+Run `python monitoring/install.py` on the Minikube host, then port-forward Grafana as shown above. The main Jenkins pipeline also runs the installer when monitoring is enabled. The installer restarts monitoring pods to load changes. Grafana uses temporary storage, so save any manually created dashboards before running it.
+
+Alerts appear in Grafana automatically. To receive email or chat notifications, configure a contact point and notification policy in Grafana. No external notification destination is configured by default. Provisioned rules are edited in the file and applied by rerunning the installer.
+
 ## Ollama checks
 
-Start Ollama and make sure the chat model is installed. The script uses the Ollama `/api/chat` endpoint directly with synthetic evidence and a system prompt based on the Vulnexus assistant. It checks a grounded fact, missing evidence, an instruction embedded in evidence and the distinction between maintenance risk and confirmed vulnerabilities.
+Start Ollama and make sure the configured chat model is installed. The class-style CSV in `evaluation/tests.csv` contains Vulnexus-specific functional, out-of-scope, paraphrase and adversarial cases. Each case has a category, group, prompt, synthetic evidence and expected included or excluded text. The runner calls Ollama's `/api/chat` endpoint and records individual answers.
 
 ```powershell
-./.venv-ci/Scripts/python.exe evaluation/ollama_eval.py --url http://localhost:11434 --model llama3.1:8b
+./.venv-ci/Scripts/python.exe evaluation/ollama_eval.py --url http://localhost:11434 --model llama3.1:8b --mode functional
 ```
 
-Use `OLLAMA_BASE_URL` and `OLLAMA_CHAT_MODEL` to set defaults for the Jenkins agent. Enable `RUN_OLLAMA_EVAL` in a Jenkins build to gate that build on these checks. A missing model, timeout or unexpected answer fails the check. Reports are saved under `evaluation/results/` or archived by Jenkins. The tests use exact structured answers, so a harmless wording variation can fail. They provide a small regression signal and cannot establish overall security or factual reliability. They do not exercise the full RAG application or real project data.
+The three modes mirror the class exercises. `functional` runs every CSV case once. `performance` runs two representative prompts ten times and reports p50, p95 and generated tokens per second. `stability` runs two prompts 30 times by default at temperature 0.8 with different seeds. Example commands are `--mode performance` and `--mode stability --repeats 30`.
+
+Jenkins uses the `OLLAMA_CHAT_MODEL` environment variable when present, otherwise `llama3.1:8b`. Check that the Ollama API is reachable from the Windows agent at `http://localhost:11434`. Enable `RUN_OLLAMA_EVAL` and choose `OLLAMA_TEST_MODE` in **Build with Parameters**. Jenkins archives `junit.xml`, `summary.json` and `bilan.csv`. A missing model, timeout or failed functional assertion fails the stage. Performance and stability report model behavior too, so their strict text assertions can fail on wording changes. These are synthetic regression checks, not a complete security evaluation or a test of Vulnexus's live RAG path.

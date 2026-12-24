@@ -32,9 +32,14 @@ def main():
                    'data': {'results.prom': '# No JMeter run published yet\n'}}
         kube('create', '-f', '-', data=json.dumps(initial))
     stack = Path(__file__).with_name('stack.yaml')
+    alerts = Path(__file__).with_name('alerts.yaml')
+    alert_config = {'apiVersion': 'v1', 'kind': 'ConfigMap',
+                    'metadata': {'name': 'grafana-alerts', 'namespace': NS},
+                    'data': {'alerts.yaml': alerts.read_text(encoding='utf-8')}}
+    kube('apply', '-f', '-', data=json.dumps(alert_config))
     kube('apply', '-f', str(stack))
     # ConfigMap changes require a restart for Prometheus and Grafana provisioning.
-    revision = hashlib.sha256(stack.read_bytes()).hexdigest()[:16]
+    revision = hashlib.sha256(stack.read_bytes() + alerts.read_bytes()).hexdigest()[:16]
     for name in ('prometheus', 'grafana', 'jmeter-results'):
         kube('-n', NS, 'set', 'env', 'deployment/' + name, 'VULNEXUS_CONFIG_REV=' + revision)
         print(kube('-n', NS, 'rollout', 'status', 'deployment/' + name, '--timeout=1800s').stdout.strip())
