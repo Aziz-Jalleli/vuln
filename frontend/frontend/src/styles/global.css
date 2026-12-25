@@ -9,6 +9,49 @@
   --side: 232px;
 }
 * { box-sizing: border-box; }
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html, body, body * { cursor: none !important; }
+  .neon-cursor {
+    --cursor-x: -100px;
+    --cursor-y: -100px;
+    position: fixed;
+    z-index: 9999;
+    left: var(--cursor-x);
+    top: var(--cursor-y);
+    width: 32px;
+    height: 32px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity .16s ease, width .18s ease, height .18s ease;
+    will-change: left, top;
+  }
+  .neon-cursor.is-visible { opacity: 1; }
+  .neon-cursor__ring, .neon-cursor__core {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .neon-cursor__ring {
+    border: 1px solid rgba(76, 201, 240, .95);
+    box-shadow: 0 0 12px rgba(76, 201, 240, .48), inset 0 0 8px rgba(76, 201, 240, .12);
+    animation: cursor-pulse 1.8s ease-in-out infinite;
+  }
+  .neon-cursor__core {
+    inset: 12px;
+    background: var(--green);
+    box-shadow: 0 0 12px rgba(61, 220, 151, .9);
+  }
+  .neon-cursor.is-pressed { width: 24px; height: 24px; }
+  .neon-cursor.is-pressed .neon-cursor__ring { border-color: var(--green); }
+}
+@keyframes cursor-pulse {
+  0%, 100% { transform: scale(.82); opacity: .72; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .neon-cursor { display: none; }
+}
 html { color-scheme: dark; }
 body {
   margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 var(--sans);
