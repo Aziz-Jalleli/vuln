@@ -246,8 +246,11 @@ switch ($Phase) {
             $Ready = @($Endpoints.subsets | ForEach-Object { $_.addresses } | Where-Object { $_.ip })
             if ($Ready.Count -eq 0) { throw "Service $Name has no ready endpoints." }
         }
+        $ExpectedApps = @('db', 'auth-db', 'redis') + @($Services | ForEach-Object { $_.Name })
         $Pods = Invoke-Kube @('get', 'pods', '-o', 'json') | ConvertFrom-Json
         foreach ($Pod in $Pods.items) {
+            # One-shot Jobs (for example the JMeter pod) complete rather than stay Ready.
+            if ($Pod.metadata.labels.app -notin $ExpectedApps) { continue }
             $Ready = @($Pod.status.conditions | Where-Object { $_.type -eq 'Ready' -and $_.status -eq 'True' })
             if ($Ready.Count -eq 0) { throw "Pod $($Pod.metadata.name) is not ready." }
         }
