@@ -5,6 +5,7 @@ data/*
 !data/dataset_maven_train.csv
 !data/dataset_maven_test.csv
 !data/dataset_maven_info.json
+!data/npm_high_impact_names.json
 reports/*
 !reports/metrics.json
 !reports/metrics_maven.json
