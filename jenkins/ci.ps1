@@ -156,18 +156,26 @@ switch ($Phase) {
             Invoke-Checked 'kubectl' @('--context', 'minikube', 'label', 'namespace', $Namespace, 'app.kubernetes.io/managed-by=vulnexus-ci')
         }
         $Secret = Invoke-Kube @('get', 'secret', 'vulnexus-config', '--ignore-not-found', '-o', 'name')
-        if (-not $Secret) {
-            $EnvFile = if ($env:VULNEXUS_ENV_FILE) { $env:VULNEXUS_ENV_FILE } else { Join-Path $Root '.env' }
-            if (-not (Test-Path -LiteralPath $EnvFile)) { throw 'Provide the vulnexus-env Jenkins file credential or a local .env file.' }
+        $EnvFile = if ($env:VULNEXUS_ENV_FILE) { $env:VULNEXUS_ENV_FILE } else { Join-Path $Root '.env' }
+        $Values = @{}
+        if (Test-Path -LiteralPath $EnvFile) {
             $Required = @('POSTGRES_USER', 'POSTGRES_PASSWORD', 'POSTGRES_DB', 'DB_PASSWORD', 'REDIS_PASSWORD', 'JWT_SECRET')
             $Allowed = $Required + @('GITHUB_TOKEN', 'TRAINING_API_KEY', 'ADMIN_EMAIL', 'ADMIN_PASSWORD',
                 'MAIL_USERNAME', 'MAIL_PASSWORD', 'MAIL_FROM', 'VERIFY_URL_TEMPLATE', 'LOG_VERIFICATION_LINKS')
-            $Values = @{}
             foreach ($Line in Get-Content -LiteralPath $EnvFile) {
-                if ($Line -match '^([A-Z_]+)=(.*)$' -and $Allowed -contains $Matches[1]) {
-                    $Values[$Matches[1]] = $Matches[2]
+                if ($Line -match '^\s*([A-Z_]+)\s*=\s*(.*?)\s*$' -and $Allowed -contains $Matches[1]) {
+                    $Value = $Matches[2]
+                    if ($Value.Length -ge 2 -and
+                        (($Value.StartsWith("'") -and $Value.EndsWith("'")) -or
+                         ($Value.StartsWith('"') -and $Value.EndsWith('"')))) {
+                        $Value = $Value.Substring(1, $Value.Length - 2)
+                    }
+                    $Values[$Matches[1]] = $Value
                 }
             }
+        }
+        if (-not $Secret) {
+            if (-not (Test-Path -LiteralPath $EnvFile)) { throw 'Provide the vulnexus-env Jenkins file credential or a local .env file.' }
             foreach ($Key in $Required) {
                 if (-not $Values.ContainsKey($Key) -or [string]::IsNullOrWhiteSpace($Values[$Key])) {
                     throw "Missing required setting $Key in the environment file."
@@ -182,6 +190,15 @@ switch ($Phase) {
                 [IO.File]::WriteAllLines($TempEnv, [string[]]$Lines, (New-Object Text.UTF8Encoding($false)))
                 Invoke-Kube @('create', 'secret', 'generic', 'vulnexus-config', "--from-env-file=$TempEnv")
             } finally { Remove-Item -LiteralPath $TempEnv -ErrorAction SilentlyContinue }
+        }
+        # Refresh only this optional key on an existing Secret; preserve DB/auth credentials.
+        if ($Values.ContainsKey('GITHUB_TOKEN') -and -not [string]::IsNullOrWhiteSpace($Values['GITHUB_TOKEN'])) {
+            $TokenPatch = Join-Path ([IO.Path]::GetTempPath()) ("vulnexus-token-" + [guid]::NewGuid().ToString() + '.json')
+            try {
+                $PatchJson = @{ stringData = @{ GITHUB_TOKEN = $Values['GITHUB_TOKEN'] } } | ConvertTo-Json -Compress
+                [IO.File]::WriteAllText($TokenPatch, $PatchJson, (New-Object Text.UTF8Encoding($false)))
+                Invoke-Kube @('patch', 'secret', 'vulnexus-config', '--type=merge', "--patch-file=$TokenPatch")
+            } finally { Remove-Item -LiteralPath $TokenPatch -ErrorAction SilentlyContinue }
         }
         $Init = Invoke-Kube @('get', 'configmap', 'db-init', '--ignore-not-found', '-o', 'name')
         if (-not $Init) {
@@ -212,6 +229,9 @@ switch ($Phase) {
             [IO.File]::WriteAllText($Rendered, $Manifest, (New-Object Text.UTF8Encoding($false)))
             Invoke-Kube @('apply', '-f', $Rendered)
         } finally { Remove-Item -LiteralPath $Rendered -ErrorAction SilentlyContinue }
+        if ($Values.ContainsKey('GITHUB_TOKEN') -and -not [string]::IsNullOrWhiteSpace($Values['GITHUB_TOKEN'])) {
+            Invoke-Kube @('rollout', 'restart', 'deployment/risk-prediction')
+        }
         if ($Environment -eq 'stable') {
             Invoke-Kube @('apply', '-f', 'k8s/ingress.yaml')
         }
