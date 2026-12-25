@@ -129,7 +129,7 @@ switch ($Phase) {
         $Package = Get-Content -Raw 'frontend/frontend/package.json' | ConvertFrom-Json
         if ($Package.scripts.PSObject.Properties.Name -contains 'test') {
             Push-Location 'frontend/frontend'
-            try { Invoke-Checked 'npm.cmd' @('test', '--', '--run') }
+            try { Invoke-Checked 'npm.cmd' @('test') }
             finally { Pop-Location }
         } else {
             Write-Host 'No frontend test script is configured.'
