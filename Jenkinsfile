@@ -34,7 +34,7 @@ pipeline {
             }
             post {
                 always {
-                    junit testResults: '**/target/surefire-reports/*.xml,jenkins/pytest-results.xml', allowEmptyResults: true
+                    junit testResults: '**/target/surefire-reports/*.xml,jenkins/pytest-results.xml,jenkins/frontend-junit.xml', allowEmptyResults: true
                 }
             }
         }

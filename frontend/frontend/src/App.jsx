@@ -5,6 +5,7 @@ import AppRoutes from './routes/AppRoutes';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import { useAuth } from './store/authStore';
 import { notify } from './utils/notify';
+import NeonCursor from './components/ui/NeonCursor';
 
 function SessionWatcher() {
   const init = useAuth((s) => s.init);
@@ -23,6 +24,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <SessionWatcher />
+      <NeonCursor />
       <ErrorBoundary><AppRoutes /></ErrorBoundary>
       <Toaster theme="dark" position="bottom-right" closeButton duration={4500} toastOptions={{ style: { fontFamily: 'var(--sans)' } }} />
     </BrowserRouter>
