@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "test": "node --test",
+    "test:ci": "node --test --test-reporter=junit --test-reporter-destination=../../jenkins/frontend-junit.xml",
     "preview": "vite preview"
   },
   "dependencies": {

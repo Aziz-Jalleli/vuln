@@ -127,7 +127,11 @@ switch ($Phase) {
         } finally { Pop-Location }
         Invoke-Checked $Python @('-m', 'unittest', 'performance.test_checks')
         $Package = Get-Content -Raw 'frontend/frontend/package.json' | ConvertFrom-Json
-        if ($Package.scripts.PSObject.Properties.Name -contains 'test') {
+        if ($Package.scripts.PSObject.Properties.Name -contains 'test:ci') {
+            Push-Location 'frontend/frontend'
+            try { Invoke-Checked 'npm.cmd' @('run', 'test:ci') }
+            finally { Pop-Location }
+        } elseif ($Package.scripts.PSObject.Properties.Name -contains 'test') {
             Push-Location 'frontend/frontend'
             try { Invoke-Checked 'npm.cmd' @('test') }
             finally { Pop-Location }

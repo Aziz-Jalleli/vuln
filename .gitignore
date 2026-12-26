@@ -40,3 +40,4 @@ Thumbs.db
 # Locally generated model-operation artifacts (persistent in Docker volumes in Compose)
 ai/ai-prediction-service/data/admin-builds/
 ai/ai-prediction-service/candidates/
+jenkins/frontend-junit.xml
